@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Os 5 Cavaleiros de Bronze — Saint Seiya</title>
+  <meta name="description"
+    content="Conheça a fundo os 5 lendários Cavaleiros de Bronze: Seiya de Pégaso, Shiryu de Dragão, Hyoga de Cisne, Shun de Andrômeda e Ikki de Fênix. Histórias, golpes, armaduras e o despertar do Cosmo.">
+  <style>
+    :root {
+      --bg: #05060f;
+      --bg2: #0b0f2a;
+      --bg-card: rgba(18, 24, 64, 0.75);
+      --border-card: rgba(245, 197, 66, 0.25);
+      --gold: #f5c542;
+      --gold2: #ffe9a3;
+      --gold-dark: #b8860b;
+      --cosmo: #7aa8ff;
+      --text: #e9ecff;
+      --muted: #a3a9d1;
+      --dim: rgba(233, 236, 255, 0.65);
+      
+      /* Cores Temáticas dos Cavaleiros */
+      --c-seiya: #3b82f6;
+      --c-seiya-glow: rgba(59, 130, 246, 0.4);
+      --c-shiryu: #10b981;
+      --c-shiryu-glow: rgba(16, 185, 129, 0.4);
+      --c-hyoga: #06b6d4;
+      --c-hyoga-glow: rgba(6, 182, 212, 0.4);
+      --c-shun: #ec4899;
+      --c-shun-glow: rgba(236, 72, 153, 0.4);
+      --c-ikki: #f97316;
+      --c-ikki-glow: rgba(249, 115, 22, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 10%, #151b54 0%, var(--bg) 65%) fixed;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.015em;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* CANVAS DE ESTRELAS */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* BARRA DE NAVEGAÇÃO SUPERIOR */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      background: rgba(5, 6, 15, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.18);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: opacity 0.2s;
+    }
+
+    .nav-brand:hover {
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(20, 26, 66, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      color: #fff;
+      border-color: var(--gold);
+      background: rgba(245, 197, 66, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill.active {
+      background: var(--gold);
+      color: #1a1300;
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(245, 197, 66, 0.4);
+    }
+
+    .nav-back {
+      color: var(--gold2);
+      border-color: rgba(245, 197, 66, 0.35);
+    }
+
+    /* CONTAINER PRINCIPAL */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5rem 1.25rem 4rem;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 3.5rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      color: var(--gold2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge span.pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffe9a3, #f5c542, #ff9d2e, #ffe9a3);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shineGold 8s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes shineGold {
+      to { background-position: 300% 0; }
+    }
+
+    .hero p.lead {
+      max-width: 760px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      line-height: 1.6;
+    }
+
+    /* SELETOR RÁPIDO DOS CAVALEIROS */
+    .saints-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .saint-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(18, 23, 62, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    .saint-tab .icon-constellation {
+      font-size: 1.2rem;
+    }
+
+    .saint-tab[data-saint="seya"]:hover {
+      border-color: var(--c-seiya);
+      box-shadow: 0 0 18px var(--c-seiya-glow);
+      color: #fff;
+    }
+    .saint-tab[data-saint="shiryu"]:hover {
+      border-color: var(--c-shiryu);
+      box-shadow: 0 0 18px var(--c-shiryu-glow);
+      color: #fff;
+    }
+    .saint-tab[data-saint="hyoga"]:hover {
+      border-color: var(--c-hyoga);
+      box-shadow: 0 0 18px var(--c-hyoga-glow);
+      color: #fff;
+    }
+    .saint-tab[data-saint="shun"]:hover {
+      border-color: var(--c-shun);
+      box-shadow: 0 0 18px var(--c-shun-glow);
+      color: #fff;
+    }
+    .saint-tab[data-saint="ikki"]:hover {
+      border-color: var(--c-ikki);
+      box-shadow: 0 0 18px var(--c-ikki-glow);
+      color: #fff;
+    }
+
+    /* STATS OVERVIEW CARDS */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 4rem;
+    }
+
+    .overview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 1.35rem 1.2rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .overview-card .num {
+      font-size: 2.2rem;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .overview-card .label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* CARD DE DETALHE DE CADA CAVALEIRO */
+    .saint-section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 80px;
+    }
+
+    .saint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Glow de borda temático ao passar mouse */
+    .saint-card.theme-seiya:hover { border-color: var(--c-seiya); box-shadow: 0 0 35px var(--c-seiya-glow); }
+    .saint-card.theme-shiryu:hover { border-color: var(--c-shiryu); box-shadow: 0 0 35px var(--c-shiryu-glow); }
+    .saint-card.theme-hyoga:hover { border-color: var(--c-hyoga); box-shadow: 0 0 35px var(--c-hyoga-glow); }
+    .saint-card.theme-shun:hover { border-color: var(--c-shun); box-shadow: 0 0 35px var(--c-shun-glow); }
+    .saint-card.theme-ikki:hover { border-color: var(--c-ikki); box-shadow: 0 0 35px var(--c-ikki-glow); }
+
+    .saint-header {
+      padding: 2.2rem 2.2rem 1.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .saint-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .theme-seiya .saint-header::before { background: linear-gradient(90deg, var(--c-seiya), var(--gold)); }
+    .theme-shiryu .saint-header::before { background: linear-gradient(90deg, var(--c-shiryu), #34d399); }
+    .theme-hyoga .saint-header::before { background: linear-gradient(90deg, var(--c-hyoga), #a5f3fc); }
+    .theme-shun .saint-header::before { background: linear-gradient(90deg, var(--c-shun), #c084fc); }
+    .theme-ikki .saint-header::before { background: linear-gradient(90deg, var(--c-ikki), #ef4444); }
+
+    .saint-title-wrap {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .saint-kanji {
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      color: var(--gold2);
+      opacity: 0.8;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .saint-name {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .constellation-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-family: system-ui, sans-serif;
+    }
+
+    .saint-quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .meta-tag {
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+    }
+
+    .meta-tag strong {
+      color: var(--gold2);
+    }
+
+    .saint-emblem-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      border: 2px solid;
+      flex-shrink: 0;
+    }
+
+    .theme-seiya .saint-emblem-badge {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: var(--c-seiya);
+      box-shadow: 0 0 20px var(--c-seiya-glow);
+    }
+    .theme-shiryu .saint-emblem-badge {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--c-shiryu);
+      box-shadow: 0 0 20px var(--c-shiryu-glow);
+    }
+    .theme-hyoga .saint-emblem-badge {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--c-hyoga);
+      box-shadow: 0 0 20px var(--c-hyoga-glow);
+    }
+    .theme-shun .saint-emblem-badge {
+      background: rgba(236, 72, 153, 0.12);
+      border-color: var(--c-shun);
+      box-shadow: 0 0 20px var(--c-shun-glow);
+    }
+    .theme-ikki .saint-emblem-badge {
+      background: rgba(249, 115, 22, 0.12);
+      border-color: var(--c-ikki);
+      box-shadow: 0 0 20px var(--c-ikki-glow);
+    }
+
+    /* CONTEÚDO PRINCIPAL DO CARD */
+    .saint-body {
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.2rem;
+    }
+
+    @media (max-width: 900px) {
+      .saint-body {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap: 1.8rem;
+      }
+    }
+
+    .saint-col-info h4,
+    .saint-col-moves h4 {
+      font-size: 1.2rem;
+      color: var(--gold2);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(245, 197, 66, 0.2);
+      padding-bottom: 0.4rem;
+    }
+
+    .saint-col-info p {
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .saint-quote {
+      position: relative;
+      background: rgba(5, 6, 15, 0.55);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1.4rem 0;
+      font-style: italic;
+      color: var(--gold2);
+      font-size: 0.95rem;
+    }
+
+    /* ARMADURAS EVOLUÇÃO */
+    .armor-evolution {
+      background: rgba(5, 6, 15, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-top: 1.2rem;
+    }
+
+    .armor-evolution-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .armor-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .armor-step {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.65rem;
+      background: rgba(245, 197, 66, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .armor-step.god-cloth {
+      background: linear-gradient(90deg, rgba(245, 197, 66, 0.25), rgba(255, 233, 163, 0.25));
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(245, 197, 66, 0.25);
+    }
+
+    /* TÉCNICAS E GOLPES */
+    .moves-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .move-card {
+      background: rgba(10, 14, 40, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      transition: all 0.25s ease;
+    }
+
+    .move-card:hover {
+      background: rgba(15, 22, 60, 0.85);
+      border-color: rgba(245, 197, 66, 0.35);
+      transform: translateX(3px);
+    }
+
+    .move-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .move-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .move-original {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .move-desc {
+      font-size: 0.88rem;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    .move-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-top: 0.4rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-fist { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .tag-dragon { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .tag-ice { background: rgba(6, 182, 212, 0.2); color: #a5f3fc; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .tag-chain { background: rgba(236, 72, 153, 0.2); color: #fbcfe8; border: 1px solid rgba(236, 72, 153, 0.3); }
+    .tag-fire { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.3); }
+    .tag-forbidden { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    /* SEÇÃO DE TABELA COMPARATIVA */
+    .compare-section {
+      margin-top: 5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 2.2rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .compare-section h3 {
+      font-size: 1.8rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .compare-section p.subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table.saints-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+      min-width: 650px;
+    }
+
+    table.saints-table th {
+      background: rgba(10, 14, 40, 0.9);
+      color: var(--gold2);
+      font-family: Georgia, serif;
+      font-weight: 600;
+      padding: 1rem 1.1rem;
+      border-bottom: 2px solid rgba(245, 197, 66, 0.3);
+      white-space: nowrap;
+    }
+
+    table.saints-table td {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    table.saints-table tr:hover td {
+      background: rgba(245, 197, 66, 0.04);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 4rem 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(245, 197, 66, 0.2);
+      margin-top: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-footer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #1a1300;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 25px var(--gold);
+      background: #ffe9a3;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(20, 26, 66, 0.6);
+      color: var(--gold2);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 197, 66, 0.15);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVIDADE ADICIONAL */
+    @media (max-width: 640px) {
+      .top-nav {
+        padding: 0 0.85rem;
+      }
+      .nav-links {
+        display: none; /* Em mobile muito estreito prioriza botão voltar */
+      }
+      .saint-header {
+        padding: 1.4rem 1.2rem 1.2rem;
+      }
+      .saint-name {
+        font-size: 1.6rem;
+      }
+      .saint-emblem-badge {
+        width: 54px;
+        height: 54px;
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- FUNDO CÓSMICO DE ESTRELAS -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- NAVEGAÇÃO FIXA NO TOPO -->
+  <nav class="top-nav" aria-label="Navegação rápida">
+    <a href="index.html" class="nav-brand" title="Voltar ao Roteiro Principal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+      <span>Saint Seiya</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-pill nav-back">← Roteiro Principal</a></li>
+      <li><a href="#seiya" class="nav-pill">Seiya</a></li>
+      <li><a href="#shiryu" class="nav-pill">Shiryu</a></li>
+      <li><a href="#hyoga" class="nav-pill">Hyoga</a></li>
+      <li><a href="#shun" class="nav-pill">Shun</a></li>
+      <li><a href="#ikki" class="nav-pill">Ikki</a></li>
+      <li><a href="#comparativo" class="nav-pill">Tabela</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Cavaleiros de Atena
+      </div>
+      <h1>Os 5 Cavaleiros de Bronze</h1>
+      <p class="lead">
+        Os guerreiros lendários que desafiaram a hierarquia sagrada do Santuário, atravessaram as 12 Casas do Zodíaco e superaram até mesmo os deuses do Olimpo através do poder inextinguível do Cosmo.
+      </p>
+
+      <!-- BARRA DE SELEÇÃO RÁPIDA -->
+      <nav class="saints-bar" aria-label="Acesso aos cavaleiros">
+        <a href="#seiya" class="saint-tab" data-saint="seya">
+          <span class="icon-constellation">✨</span>
+          <span>Seiya de Pégaso</span>
+        </a>
+        <a href="#shiryu" class="saint-tab" data-saint="shiryu">
+          <span class="icon-constellation">🐉</span>
+          <span>Shiryu de Dragão</span>
+        </a>
+        <a href="#hyoga" class="saint-tab" data-saint="hyoga">
+          <span class="icon-constellation">❄️</span>
+          <span>Hyoga de Cisne</span>
+        </a>
+        <a href="#shun" class="saint-tab" data-saint="shun">
+          <span class="icon-constellation">⛓️</span>
+          <span>Shun de Andrômeda</span>
+        </a>
+        <a href="#ikki" class="saint-tab" data-saint="ikki">
+          <span class="icon-constellation">🔥</span>
+          <span>Ikki de Fênix</span>
+        </a>
+      </nav>
+
+      <!-- STATS RÁPIDOS -->
+      <div class="overview-grid">
+        <div class="overview-card">
+          <div class="num">88</div>
+          <div class="label">Constelações Protetoras</div>
+        </div>
+        <div class="overview-card">
+          <div class="num">7º & 8º</div>
+          <div class="label">Sentidos Cósmicos Atingidos</div>
+        </div>
+        <div class="overview-card">
+          <div class="num">Kamui</div>
+          <div class="label">Armaduras Divinas Despertadas</div>
+        </div>
+        <div class="overview-card">
+          <div class="num">Infinito</div>
+          <div class="label">Poder da Esperança & União</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. SEIYA DE PÉGASO -->
+    <article id="seiya" class="saint-section">
+      <div class="saint-card theme-seiya">
+        <div class="saint-header">
+          <div class="saint-title-wrap">
+            <div class="saint-kanji">天馬星座の星矢 • Pegasus Seiya</div>
+            <h2 class="saint-name">
+              Seiya de Pégaso
+              <span class="constellation-badge">Constelação de Pégaso</span>
+            </h2>
+            <div class="saint-quick-meta">
+              <span class="meta-tag">Mestre: <strong>Marin de Águia</strong></span>
+              <span class="meta-tag">Treinamento: <strong>Santuário de Atena (Grécia)</strong></span>
+              <span class="meta-tag">Armadura Herdada: <strong>Sagitário ♐</strong></span>
+              <span class="meta-tag">Elemento Cósmico: <strong>Luz Estelar / Vento</strong></span>
+            </div>
+          </div>
+          <div class="saint-emblem-badge" aria-hidden="true">🐎</div>
+        </div>
+
+        <div class="saint-body">
+          <div class="saint-col-info">
+            <h4>✦ O Guerreiro da Esperança</h4>
+            <p>
+              Seiya é o coração pulsante dos Cavaleiros de Bronze. Enviado ainda criança ao Santuário na Grécia com a promessa de reencontrar sua irmã desaparecida Seika, ele conquistou a Armadura de Bronze de Pégaso derrotando o gigante Cássios.
+            </p>
+            <p>
+              Seu maior trunfo não reside apenas na força bruta, mas em sua determinação inabalável: não importa quantas vezes seja derrubado por golpes na velocidade da luz ou pelo cosmo de divindades como Poseidon, Thanatos e Hades, Seiya sempre se ergue com mais vigor. É o portador do milagre supremo.
+            </p>
+
+            <blockquote class="saint-quote">
+              "O mesmo golpe nunca funciona duas vezes contra o mesmo Cavaleiro de Atena! Queime, meu Cosmo, até o infinito!"
+            </blockquote>
+
+            <div class="armor-evolution">
+              <div class="armor-evolution-title">Linha de Evolução da Armadura</div>
+              <div class="armor-steps">
+                <span class="armor-step">V1 Clássica</span>
+                <span class="armor-step">V2 Sangue Dourado (Aiolia)</span>
+                <span class="armor-step">V3 Sangue Divino de Atena</span>
+                <span class="armor-step">Armadura de Ouro de Sagitário</span>
+                <span class="armor-step god-cloth">God Cloth Divina (Elysion)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="saint-col-moves">
+            <h4>✦ Técnicas e Golpes Sagrados</h4>
+            <div class="moves-list">
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Meteoro de Pégaso</span>
+                  <span class="move-original">Pegasus Ryūsei Ken</span>
+                </div>
+                <p class="move-desc">
+                  O golpe de assinatura de Seiya. Desfere centenas de socos por segundo à velocidade do som — evoluindo para a velocidade da luz ao atingir o Sétimo Sentido, formando uma constelação radiante de meteoros cósmicos.
+                </p>
+                <span class="move-tag tag-fist">Ofensiva em Área</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Cometa de Pégaso</span>
+                  <span class="move-original">Pegasus Suisei Ken</span>
+                </div>
+                <p class="move-desc">
+                  Concentra a totalidade dos meteoros em um único feixe de energia concentrada com poder cem vezes superior, rompendo até mesmo as mais impenetráveis barreiras divinas.
+                </p>
+                <span class="move-tag tag-fist">Impacto Concentrado</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Turbilhão de Pégaso</span>
+                  <span class="move-original">Pegasus Rolling Crush</span>
+                </div>
+                <p class="move-desc">
+                  Técnica de agarrão corpo a corpo em que Seiya imobiliza o adversário por trás, alça voo em trajetória parabólica e cai em giro mortal de cabeça contra o solo.
+                </p>
+                <span class="move-tag tag-fist">Arremesso Acrobático</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. SHIRYU DE DRAGÃO -->
+    <article id="shiryu" class="saint-section">
+      <div class="saint-card theme-shiryu">
+        <div class="saint-header">
+          <div class="saint-title-wrap">
+            <div class="saint-kanji">龍星座の紫龍 • Dragon Shiryu</div>
+            <h2 class="saint-name">
+              Shiryu de Dragão
+              <span class="constellation-badge">Constelação de Dragão</span>
+            </h2>
+            <div class="saint-quick-meta">
+              <span class="meta-tag">Mestre: <strong>Dohko de Libra (Mestre Ancião)</strong></span>
+              <span class="meta-tag">Treinamento: <strong>Cinco Picos Antigos de Rozan (China)</strong></span>
+              <span class="meta-tag">Armadura Herdada: <strong>Libra ♎</strong></span>
+              <span class="meta-tag">Elemento Cósmico: <strong>Água / Força Terrestre</strong></span>
+            </div>
+          </div>
+          <div class="saint-emblem-badge" aria-hidden="true">🐉</div>
+        </div>
+
+        <div class="saint-body">
+          <div class="saint-col-info">
+            <h4>✦ O Escudo da Honra e Sabedoria</h4>
+            <p>
+              Treinado pelo sobrevivente da última Guerra Santa, o Mestre Ancião Dohko, Shiryu conquistou a armadura que repousava no fundo da cachoeira de Rozan ao reverter o curso natural de suas águas com a força pura do seu Cosmo.
+            </p>
+            <p>
+              Possui o escudo mais resistente e o punho mais penetrante entre todas as armaduras de bronze. Shiryu é conhecido por sua nobreza inigualável e disposição sacrificial: cegou a si mesmo para derrotar Algol de Perseu e salvar seus amigos da petrificação, e nunca hesita em dar o próprio sangue pelas armaduras e por Atena.
+            </p>
+
+            <blockquote class="saint-quote">
+              "Amigos de verdade são aqueles que dividem o mesmo destino, não importando a gravidade das feridas ou a certeza da morte."
+            </blockquote>
+
+            <div class="armor-evolution">
+              <div class="armor-evolution-title">Linha de Evolução da Armadura</div>
+              <div class="armor-steps">
+                <span class="armor-step">V1 de Rozan</span>
+                <span class="armor-step">V2 Sangue Dourado (Mu de Áries)</span>
+                <span class="armor-step">V3 Sangue Divino de Atena</span>
+                <span class="armor-step">Armadura de Ouro de Libra</span>
+                <span class="armor-step god-cloth">God Cloth Divina (Elysion)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="saint-col-moves">
+            <h4>✦ Técnicas e Golpes Sagrados</h4>
+            <div class="moves-list">
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Cólera do Dragão</span>
+                  <span class="move-original">Rozan Shō Ryū Ha</span>
+                </div>
+                <p class="move-desc">
+                  Libera a imagem de um majestoso dragão esmeralda com o poder de erguer montanhas. O golpe possui um ponto fraco de um milésimo de segundo no coração quando desferido, tornando cada uso um risco fatal.
+                </p>
+                <span class="move-tag tag-dragon">Ataque Supremo</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Dragão Voador</span>
+                  <span class="move-original">Rozan Ryū Hishō</span>
+                </div>
+                <p class="move-desc">
+                  Shiryu lança todo o seu corpo como uma flecha cósmica cintilante em velocidade vertiginosa, perfurando defesas adversárias sem expor o coração.
+                </p>
+                <span class="move-tag tag-dragon">Velocidade Direta</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Excalibur</span>
+                  <span class="move-original">Espada Sagrada</span>
+                </div>
+                <p class="move-desc">
+                  A lendária lâmina sagrada legada por Shura de Capricórnio alojada no braço direito de Shiryu, capaz de fender qualquer material sólido ou barreira cósmica.
+                </p>
+                <span class="move-tag tag-dragon">Corte Perfeito</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Último Dragão</span>
+                  <span class="move-original">Rozan Kō Ryū Ha</span>
+                </div>
+                <p class="move-desc">
+                  O golpe proibido ensinado por Dohko. Shiryu agarra o oponente e queima seu cosmo ao máximo, subindo à velocidade da luz até a estratosfera onde ambos viram poeira cósmica.
+                </p>
+                <span class="move-tag tag-forbidden">Golpe Suicida Proibido</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. HYOGA DE CISNE -->
+    <article id="hyoga" class="saint-section">
+      <div class="saint-card theme-hyoga">
+        <div class="saint-header">
+          <div class="saint-title-wrap">
+            <div class="saint-kanji">白鳥星座の氷河 • Cygnus Hyoga</div>
+            <h2 class="saint-name">
+              Hyoga de Cisne
+              <span class="constellation-badge">Constelação de Cisne</span>
+            </h2>
+            <div class="saint-quick-meta">
+              <span class="meta-tag">Mestres: <strong>Camus de Aquário & Cristal</strong></span>
+              <span class="meta-tag">Treinamento: <strong>Geleiras Eternas de Kohoutek (Sibéria Oriental)</strong></span>
+              <span class="meta-tag">Armadura Herdada: <strong>Aquário ♒</strong></span>
+              <span class="meta-tag">Elemento Cósmico: <strong>Gelo / Frio Absoluto</strong></span>
+            </div>
+          </div>
+          <div class="saint-emblem-badge" aria-hidden="true">❄️</div>
+        </div>
+
+        <div class="saint-body">
+          <div class="saint-col-info">
+            <h4>✦ O Nobre Guerreiro das Geleiras</h4>
+            <p>
+              Filho de mãe russa (Natassia), Hyoga cresceu mergulhando nas águas congeladas da Sibéria para visitar o navio onde o corpo de sua mãe repousava perfeitamente preservado pelo frio eterno.
+            </p>
+            <p>
+              Embora aparente postura gélida, imperturbável e aristocrática, Hyoga guarda sentimentos calorosos e profunda devoção aos seus amigos. Para dominar as técnicas mais elevadas de manipulação atômica do gelo, precisou enfrentar seu próprio mestre, Camus de Aquário, aprendendo a congelar até mesmo as armaduras de ouro ao alcançar o Zero Absoluto (-273,15 °C).
+            </p>
+
+            <blockquote class="saint-quote">
+              "Para um cavaleiro que controla o gelo, a verdadeira batalha é contra o calor das próprias emoções. Mas nunca abandonarei meus irmãos de armas!"
+            </blockquote>
+
+            <div class="armor-evolution">
+              <div class="armor-evolution-title">Linha de Evolução da Armadura</div>
+              <div class="armor-steps">
+                <span class="armor-step">V1 do Gelo Siberiano</span>
+                <span class="armor-step">V2 Sangue Dourado (Milo de Escorpião)</span>
+                <span class="armor-step">V3 Sangue Divino de Atena</span>
+                <span class="armor-step">Armadura de Ouro de Aquário</span>
+                <span class="armor-step god-cloth">God Cloth Divina (Elysion)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="saint-col-moves">
+            <h4>✦ Técnicas e Golpes Sagrados</h4>
+            <div class="moves-list">
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Pó de Diamante</span>
+                  <span class="move-original">Diamond Dust</span>
+                </div>
+                <p class="move-desc">
+                  Dispara uma nevasca de finíssimos cristais de gelo cortantes e congelantes gerada pela dança graciosa do cisne polar, paralisando os movimentos dos átomos inimigos.
+                </p>
+                <span class="move-tag tag-ice">Rajada Glacial</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Trovão Aurora</span>
+                  <span class="move-original">Aurora Thunder Attack</span>
+                </div>
+                <p class="move-desc">
+                  Junção de vento e gelo em uma onda tempestuosa de frio devastador, arremessando o alvo aos ares dentro de um redemoinho ártico implacável.
+                </p>
+                <span class="move-tag tag-ice">Impacto Congelante</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Execução Aurora</span>
+                  <span class="move-original">Aurora Execution</span>
+                </div>
+                <p class="move-desc">
+                  A técnica máxima de Camus de Aquário herdada por Hyoga. Unindo os braços em formato de ânfora de ouro, projeta o Zero Absoluto (-273,15 °C), cessando o movimento molecular e aniquilando qualquer armadura.
+                </p>
+                <span class="move-tag tag-ice">Zero Absoluto</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Círculo de Gelo</span>
+                  <span class="move-original">Kol'tso</span>
+                </div>
+                <p class="move-desc">
+                  Anéis concêntricos de gelo projetados ao redor do tronco do oponente, restringindo progressivamente seus movimentos e neutralizando seu cosmo sem necessidade de morte.
+                </p>
+                <span class="move-tag tag-ice">Imobilização Tática</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. SHUN DE ANDRÔMEDA -->
+    <article id="shun" class="saint-section">
+      <div class="saint-card theme-shun">
+        <div class="saint-header">
+          <div class="saint-title-wrap">
+            <div class="saint-kanji">仙女星座の瞬 • Andromeda Shun</div>
+            <h2 class="saint-name">
+              Shun de Andrômeda
+              <span class="constellation-badge">Constelação de Andrômeda</span>
+            </h2>
+            <div class="saint-quick-meta">
+              <span class="meta-tag">Mestre: <strong>Albiore / Daidalos de Cefeu</strong></span>
+              <span class="meta-tag">Treinamento: <strong>Ilha de Andrômeda (Somália)</strong></span>
+              <span class="meta-tag">Armadura Herdada: <strong>Virgem ♍</strong></span>
+              <span class="meta-tag">Elemento Cósmico: <strong>Vento Cósmico / Correntes</strong></span>
+            </div>
+          </div>
+          <div class="saint-emblem-badge" aria-hidden="true">⛓️</div>
+        </div>
+
+        <div class="saint-body">
+          <div class="saint-col-info">
+            <h4>✦ O Espírito Compassivo e o Poder Nebuloso</h4>
+            <p>
+              Irmão mais novo de Ikki, Shun possui a alma mais nobre e generosa da Terra — motivo pelo qual foi cobiçado por Pandora para se tornar o receptáculo carnal do Deus dos Mortos, Hades.
+            </p>
+            <p>
+              Shun abomina a violência e prefere sempre o diálogo ou imobilizar os adversários antes que haja derramamento de sangue. Contudo, sob essa gentileza pacifista jaz um poder cósmico monstruoso: quando liberta seu cosmo sem as correntes, manifesta correntes de vento que se transformam em tempestades capazes de pulverizar até Cavaleiros de Ouro, como Afrodite de Peixes.
+            </p>
+
+            <blockquote class="saint-quote">
+              "Eu não luto para destruir meu oponente nem por glória pessoal; luto apenas para proteger a paz e evitar que mais pessoas sofram."
+            </blockquote>
+
+            <div class="armor-evolution">
+              <div class="armor-evolution-title">Linha de Evolução da Armadura</div>
+              <div class="armor-steps">
+                <span class="armor-step">V1 com Correntes</span>
+                <span class="armor-step">V2 Sangue Dourado (Shaka de Virgem)</span>
+                <span class="armor-step">V3 Sangue Divino de Atena</span>
+                <span class="armor-step">Armadura de Ouro de Virgem</span>
+                <span class="armor-step god-cloth">God Cloth Divina (Elysion)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="saint-col-moves">
+            <h4>✦ Técnicas e Golpes Sagrados</h4>
+            <div class="moves-list">
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Corrente de Andrômeda</span>
+                  <span class="move-original">Andromeda Chain</span>
+                </div>
+                <p class="move-desc">
+                  As correntes dotadas de vida própria. A ponta circular no braço esquerdo detecta perigos e ergue barreiras defensivas perfeitas; a triangular no braço direito busca e ataca o inimigo mesmo através de anos-luz ou de outras dimensões.
+                </p>
+                <span class="move-tag tag-chain">Defesa & Ataque</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Onda Relâmpago</span>
+                  <span class="move-original">Thunder Wave</span>
+                </div>
+                <p class="move-desc">
+                  A ponta triangular da corrente persegue o calor e o cosmo do adversário desenhando raios no ar, perfurando ilusões e atacando o inimigo onde quer que ele se esconda.
+                </p>
+                <span class="move-tag tag-chain">Ataque Teleguiado</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Defesa Circular</span>
+                  <span class="move-original">Rolling Defense</span>
+                </div>
+                <p class="move-desc">
+                  Cria espirais concêntricas energizadas no solo com milhares de volts elétricos, formando uma barreira quase impenetrável contra qualquer assalto frontal.
+                </p>
+                <span class="move-tag tag-chain">Campo Eletromagnético</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Tempestade Nebulosa</span>
+                  <span class="move-original">Nebula Storm</span>
+                </div>
+                <p class="move-desc">
+                  O verdadeiro poder primordial de Shun. Ele liberta seu cosmo criando a suave Corrente Nebulosa (Nebula Stream); se o inimigo insistir em atacar, o vento se converte numa tempestade cataclísmica capaz de pulverizar armaduras douradas.
+                </p>
+                <span class="move-tag tag-chain">Cosmo Divino Puro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. IKKI DE FÊNIX -->
+    <article id="ikki" class="saint-section">
+      <div class="saint-card theme-ikki">
+        <div class="saint-header">
+          <div class="saint-title-wrap">
+            <div class="saint-kanji">鳳凰星座の一輝 • Phoenix Ikki</div>
+            <h2 class="saint-name">
+              Ikki de Fênix
+              <span class="constellation-badge">Constelação de Fênix</span>
+            </h2>
+            <div class="saint-quick-meta">
+              <span class="meta-tag">Mestre: <strong>Guilty (O Mestre Mascarado)</strong></span>
+              <span class="meta-tag">Treinamento: <strong>Ilha da Rainha da Morte (Oceano Pacífico)</strong></span>
+              <span class="meta-tag">Armadura Herdada: <strong>Leão ♌</strong></span>
+              <span class="meta-tag">Elemento Cósmico: <strong>Fogo Vulcânico / Ilusão Mental</strong></span>
+            </div>
+          </div>
+          <div class="saint-emblem-badge" aria-hidden="true">🔥</div>
+        </div>
+
+        <div class="saint-body">
+          <div class="saint-col-info">
+            <h4>✦ O Pássaro Imortal Renascido do Fogo</h4>
+            <p>
+              Para poupar o irmão mais novo Shun do inferno, Ikki voluntariou-se para a Ilha da Rainha da Morte. Lá, sob tortura e lavagem cerebral do carrasco Guilty, foi forçado a despertar o Cosmo através do ódio, conquistando a mítica Armadura de Fênix — a única das 88 armaduras capaz de se auto-regenerar das próprias cinzas eternamente.
+            </p>
+            <p>
+              Guerreiro solitário e formidável, Ikki surge invariavelmente nos momentos mais críticos quando seus irmãos estão à beira da aniquilação (contra Shaka de Virgem, Kanon de Dragão Marinho, os Juízes do Inferno e Thanatos). Seu poder destrutivo e capacidade de adaptação superam qualquer limite imaginável.
+            </p>
+
+            <blockquote class="saint-quote">
+              "Quantas vezes forem necessárias, eu renascerei do próprio inferno para queimar aqueles que ousam ameaçar a vida do meu irmão!"
+            </blockquote>
+
+            <div class="armor-evolution">
+              <div class="armor-evolution-title">Linha de Evolução da Armadura</div>
+              <div class="armor-steps">
+                <span class="armor-step">V1 Auto-regenerativa</span>
+                <span class="armor-step">V2 Ressuscitada das Cinzas</span>
+                <span class="armor-step">V3 Sangue Divino de Atena</span>
+                <span class="armor-step">Armadura de Ouro de Leão</span>
+                <span class="armor-step god-cloth">God Cloth Divina (Elysion)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="saint-col-moves">
+            <h4>✦ Técnicas e Golpes Sagrados</h4>
+            <div class="moves-list">
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Ave Fênix</span>
+                  <span class="move-original">Hōyoku Tenshō</span>
+                </div>
+                <p class="move-desc">
+                  O golpe físico devastador de Ikki. Gera uma imensa onda de calor vulcânico e chamas incandescentes que se expandem como as asas abertas da ave lendária, varrendo e incinerando o campo de batalha.
+                </p>
+                <span class="move-tag tag-fire">Chamas Abrasadoras</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Golpe Fantasma de Fênix</span>
+                  <span class="move-original">Hōō Genma Ken</span>
+                </div>
+                <p class="move-desc">
+                  Ataque psíquico fulminante desferido diretamente no cérebro e na alma do adversário. Mergulha a vítima em ilusões aterrorizantes de seus piores pesadelos, destruindo o sistema nervoso e o autocontrole.
+                </p>
+                <span class="move-tag tag-fire">Ataque Psíquico / Ilusório</span>
+              </div>
+
+              <div class="move-card">
+                <div class="move-header">
+                  <span class="move-name">Imortalidade da Fênix</span>
+                  <span class="move-original">Fênix Renascida</span>
+                </div>
+                <p class="move-desc">
+                  Habilidade mística e única de ressurgir mesmo após a morte ou desintegração total de sua armadura. Cada vez que retorna do Hades, seu Cosmo renasce ainda mais potente e imune às técnicas que já o derrotaram.
+                </p>
+                <span class="move-tag tag-fire">Regeneração Eterna</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SEÇÃO COMPARATIVA / TABELA -->
+    <section id="comparativo" class="compare-section">
+      <h3>Comparativo dos 5 Cavaleiros de Bronze</h3>
+      <p class="subtitle">Visão geral dos atributos, mestres, elementos e armaduras herdadas de cada guardião de Atena.</p>
+
+      <div class="table-container">
+        <table class="saints-table">
+          <thead>
+            <tr>
+              <th>Cavaleiro</th>
+              <th>Constelação</th>
+              <th>Local de Treino</th>
+              <th>Mestre</th>
+              <th>Elemento / Natureza</th>
+              <th>Golpe Principal</th>
+              <th>Armadura de Ouro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Seiya</strong></td>
+              <td>Pégaso (Pegasus)</td>
+              <td>Santuário (Grécia)</td>
+              <td>Marin de Águia</td>
+              <td>Luz / Velocidade Estelar</td>
+              <td>Meteoro de Pégaso</td>
+              <td>Sagitário ♐</td>
+            </tr>
+            <tr>
+              <td><strong>Shiryu</strong></td>
+              <td>Dragão (Draco)</td>
+              <td>Cinco Picos de Rozan (China)</td>
+              <td>Dohko de Libra</td>
+              <td>Água / Força Terrestre</td>
+              <td>Cólera do Dragão</td>
+              <td>Libra ♎</td>
+            </tr>
+            <tr>
+              <td><strong>Hyoga</strong></td>
+              <td>Cisne (Cygnus)</td>
+              <td>Kohoutek, Sibéria (Rússia)</td>
+              <td>Camus de Aquário</td>
+              <td>Gelo / Zero Absoluto</td>
+              <td>Execução Aurora</td>
+              <td>Aquário ♒</td>
+            </tr>
+            <tr>
+              <td><strong>Shun</strong></td>
+              <td>Andrômeda</td>
+              <td>Ilha de Andrômeda (Somália)</td>
+              <td>Albiore de Cefeu</td>
+              <td>Vento Cósmico / Corrente</td>
+              <td>Tempestade Nebulosa</td>
+              <td>Virgem ♍</td>
+            </tr>
+            <tr>
+              <td><strong>Ikki</strong></td>
+              <td>Fênix (Phoenix)</td>
+              <td>Ilha da Rainha da Morte</td>
+              <td>Guilty</td>
+              <td>Fogo / Ataque Mental</td>
+              <td>Ave Fênix</td>
+              <td>Leão ♌</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+      <div class="footer-actions">
+        <a href="index.html" class="btn-footer btn-primary">
+          ← Voltar ao Roteiro Completo
+        </a>
+        <a href="#seiya" class="btn-footer btn-secondary">
+          ↑ Voltar ao Início da Página
+        </a>
+      </div>
+      <p>Cavaleiros do Zodíaco (Saint Seiya) © Masami Kurumada / Toei Animation.</p>
+      <p style="margin-top: 0.35rem; color: var(--gold); font-size: 0.85rem;">"Queime o Cosmo que habita no seu coração!"</p>
+    </footer>
+  </main>
+
+  <!-- SCRIPT DO CANVAS DE ESTRELAS -->
+  <script>
+    (function () {
+      const c = document.getElementById("stars");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      let S = [], W, H;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resizeCanvas() {
+        W = c.width = innerWidth * devicePixelRatio;
+        H = c.height = innerHeight * devicePixelRatio;
+        c.style.width = innerWidth + "px";
+        c.style.height = innerHeight + "px";
+        S = Array.from({ length: Math.min(220, innerWidth / 4) }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.5 * devicePixelRatio + 0.3,
+          v: Math.random() * 0.2 + 0.04,
+          p: Math.random() * 6
+        }));
+      }
+
+      let shoot = null;
+      function frame(t) {
+        ctx.clearRect(0, 0, W, H);
+        for (const s of S) {
+          const a = 0.5 + 0.5 * Math.sin(t / 700 + s.p);
+          ctx.fillStyle = `rgba(255, ${230 + a * 25 | 0}, ${180 + a * 75 | 0}, ${0.3 + a * 0.7})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, 7);
+          ctx.fill();
+          if (!reduce) {
+            s.y += s.v;
+            if (s.y > H) s.y = 0;
+          }
+        }
+        if (!reduce) {
+          if (!shoot && Math.random() < 0.007) {
+            shoot = { x: Math.random() * W, y: Math.random() * H * 0.45, l: 0 };
+          }
+          if (shoot) {
+            shoot.l += 14;
+            const g = ctx.createLinearGradient(
+              shoot.x + shoot.l,
+              shoot.y + shoot.l * 0.5,
+              shoot.x + shoot.l - 140,
+              shoot.y + shoot.l * 0.5 - 70
+            );
+            g.addColorStop(0, "rgba(255,233,163,1)");
+            g.addColorStop(1, "rgba(255,233,163,0)");
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 2 * devicePixelRatio;
+            ctx.beginPath();
+            ctx.moveTo(shoot.x + shoot.l, shoot.y + shoot.l * 0.5);
+            ctx.lineTo(shoot.x + shoot.l - 140, shoot.y + shoot.l * 0.5 - 70);
+            ctx.stroke();
+            if (shoot.l > 650) shoot = null;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+
+</html>
