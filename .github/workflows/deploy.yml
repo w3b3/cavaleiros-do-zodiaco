@@ -1,0 +1,106 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cavaleiros
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://cavaleiros.brasileiro.ca
+  LIVE_LINK: /home/ds/sites/cavaleiros.brasileiro.ca
+  RELEASES_DIR: /home/ds/sites-releases/cavaleiros
+  SHARED_ASSETS_DIR: /home/ds/sites-shared/cavaleiros
+
+jobs:
+  test:
+    name: Verify tests and JSON catalogs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run episode model unit tests
+        run: node --test tests/episodes-model.test.mjs
+      - name: Validate required site entrypoints and JSON files
+        run: |
+          test -s index.html
+          test -s etapa.html
+          test -s cavaleiros-de-bronze.html
+          test -s assets/placeholder.svg
+          for f in data/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f', 'utf8'))"
+          done
+
+  deploy:
+    name: Deploy to rv415
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: [self-hosted, cavaleiros]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish release (atomic symlink swap)
+        run: |
+          set -euo pipefail
+          release="$RELEASES_DIR/${GITHUB_SHA::12}-$GITHUB_RUN_ID"
+          mkdir -p "$RELEASES_DIR" "$SHARED_ASSETS_DIR/thumbs" "$SHARED_ASSETS_DIR/heroes"
+          rm -rf "$release"
+          mkdir -p "$release"
+
+          cp -R css js data assets screenshots "$release/"
+          cp index.html etapa.html cavaleiros-de-bronze.html bronze.html "$release/"
+          cp favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png favicon-48x48.png "$release/"
+          cp apple-touch-icon.png icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png "$release/"
+          cp manifest.webmanifest site.webmanifest "$release/"
+
+          # Preserve server-uploaded episode/hero images while syncing git-tracked assets.
+          if [ -d "$release/assets/thumbs" ]; then
+            cp -rn "$release/assets/thumbs/." "$SHARED_ASSETS_DIR/thumbs/" || true
+            rm -rf "$release/assets/thumbs"
+          fi
+          if [ -d "$release/assets/heroes" ]; then
+            cp -rn "$release/assets/heroes/." "$SHARED_ASSETS_DIR/heroes/" || true
+            rm -rf "$release/assets/heroes"
+          fi
+          ln -sfn "$SHARED_ASSETS_DIR/thumbs" "$release/assets/thumbs"
+          ln -sfn "$SHARED_ASSETS_DIR/heroes" "$release/assets/heroes"
+
+          find "$release" -type d -exec chmod 755 {} +
+          find "$release" -type f -exec chmod 644 {} +
+
+          # Handle initial migration if LIVE_LINK is still a regular directory.
+          if [ -d "$LIVE_LINK" ] && [ ! -L "$LIVE_LINK" ]; then
+            mv "$LIVE_LINK" "$LIVE_LINK.pre-atomic-$GITHUB_RUN_ID"
+          fi
+
+          ln -sfn "$release" "$LIVE_LINK.new"
+          mv -T "$LIVE_LINK.new" "$LIVE_LINK"
+          echo "Live release: $release"
+
+          # Keep the 10 newest releases for rollback.
+          ls -1dt "$RELEASES_DIR"/*/ 2>/dev/null | tail -n +11 | xargs -r rm -rf
+
+      - name: Live smoke test
+        run: |
+          set -euo pipefail
+          for path in / /etapa.html /cavaleiros-de-bronze.html /data/episodes.json /data/episodes-asgard.json /data/episodes-poseidon.json /data/episodes-hades.json /assets/placeholder.svg /assets/thumbs/poseidon/ep-106.jpg; do
+            ok=""
+            for i in 1 2 3 4 5; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path?smoke=$GITHUB_RUN_ID" || true)
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              sleep 2
+            done
+            echo "$path -> $code"
+            [ -n "$ok" ] || { echo "Smoke test failed for $path"; exit 1; }
+          done
+          curl -sf "$SITE_URL/data/episodes.json?smoke=$GITHUB_RUN_ID" | node -e "JSON.parse(require('fs').readFileSync(0,'utf8'))"
