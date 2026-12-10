@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="cosmosBg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#161c52" />
+      <stop offset="100%" stop-color="#05060f" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffe9a3" />
+      <stop offset="50%" stop-color="#f5c542" />
+      <stop offset="100%" stop-color="#b8860b" />
+    </linearGradient>
+    <radialGradient id="cosmoCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#ffe9a3" />
+      <stop offset="100%" stop-color="#f5c542" />
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#cosmosBg)" stroke="#f5c542" stroke-opacity="0.45" stroke-width="8" />
+  <g>
+    <!-- Sanctuary Zodiac Ring -->
+    <circle cx="256" cy="256" r="182" fill="#161c52" fill-opacity="0.38" stroke="url(#goldGrad)" stroke-width="14" />
+    <circle cx="256" cy="256" r="138" fill="none" stroke="#7aa8ff" stroke-opacity="0.45" stroke-width="4" />
+    <!-- 12 Houses of the Zodiac -->
+    <line x1="404.00" y1="256.00" x2="422.00" y2="256.00" stroke="#ffe9a3" stroke-width="7" stroke-linecap="round" opacity="0.95" />
+    <line x1="384.17" y1="330.00" x2="399.76" y2="339.00" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="330.00" y1="384.17" x2="339.00" y2="399.76" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="256.00" y1="404.00" x2="256.00" y2="422.00" stroke="#ffe9a3" stroke-width="7" stroke-linecap="round" opacity="0.95" />
+    <line x1="182.00" y1="384.17" x2="173.00" y2="399.76" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="127.83" y1="330.00" x2="112.24" y2="339.00" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="108.00" y1="256.00" x2="90.00" y2="256.00" stroke="#ffe9a3" stroke-width="7" stroke-linecap="round" opacity="0.95" />
+    <line x1="127.83" y1="182.00" x2="112.24" y2="173.00" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="182.00" y1="127.83" x2="173.00" y2="112.24" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="256.00" y1="108.00" x2="256.00" y2="90.00" stroke="#ffe9a3" stroke-width="7" stroke-linecap="round" opacity="0.95" />
+    <line x1="330.00" y1="127.83" x2="339.00" y2="112.24" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <line x1="384.17" y1="182.00" x2="399.76" y2="173.00" stroke="#ffe9a3" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+    <!-- Diagonal Cosmo Star Rays -->
+    <polygon points="256,154 276,236 358,256 276,276 256,358 236,276 154,256 236,236"
+             fill="#7aa8ff" fill-opacity="0.72" transform="rotate(45 256 256)" />
+    <!-- Primary 4-Point Sanctuary Gold Cosmo Star -->
+    <polygon points="256,88 286,226 424,256 286,286 256,424 226,286 88,256 226,226"
+             fill="url(#goldGrad)" stroke="#ffe9a3" stroke-width="4" stroke-linejoin="round" />
+    <!-- Inner Bright Core -->
+    <circle cx="256" cy="256" r="24" fill="url(#cosmoCore)" />
+  </g>
+</svg>

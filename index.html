@@ -7,6 +7,25 @@
   <title>Cavaleiros do Zodíaco — Roteiro em Família (Slides)</title>
   <meta name="description"
     content="O roteiro definitivo para maratonar Cavaleiros do Zodíaco em família em formato de slides: cada título tem seu próprio slide.">
+  <!-- Theme & Web App Metadata -->
+  <meta name="theme-color" content="#0b0f2a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cavaleiros">
+  <meta name="application-name" content="Cavaleiros">
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://cavaleiros.brasileiro.ca/">
   <style>
     :root {
       --bg: #05060f;
@@ -762,8 +781,13 @@
         padding: 0 0.85rem;
       }
 
-      .top-center span.desktop-only {
+      .desktop-only {
         display: none;
+      }
+
+      .slide-num-pill,
+      .icon-btn {
+        white-space: nowrap;
       }
 
       #bottom-dock {
@@ -818,6 +842,9 @@
       <span class="slide-num-pill" id="slide-indicator">01 / 14</span>
     </div>
     <div class="top-actions">
+      <a href="cavaleiros-de-bronze.html" class="icon-btn" style="text-decoration:none; color:var(--gold2); display:inline-flex; align-items:center; gap:0.4rem;" title="Conheça os 5 Cavaleiros de Bronze">
+        🛡️ <span class="desktop-only">Cavaleiros de Bronze</span>
+      </a>
       <button class="icon-btn" onclick="toggleDrawer()" aria-label="Abrir sumário dos slides">
         ☰ <span>Índice</span>
       </button>
@@ -873,10 +900,13 @@
             <span>Marque e acompanhe o progresso</span>
           </div>
         </div>
-        <div style="margin-top:0.5rem">
+        <div style="margin-top:0.6rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
           <button class="nav-btn" style="min-width:180px; height:46px; background:var(--gold); color:#1a1300; font-weight:700" onclick="nextSlide()">
             Iniciar Apresentação ✦
           </button>
+          <a href="cavaleiros-de-bronze.html" class="nav-btn" style="min-width:180px; height:46px; background:rgba(20,26,66,0.65); border:1px solid var(--gold); color:var(--gold2); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;">
+            🛡️ Cavaleiros de Bronze
+          </a>
         </div>
       </div>
     </section>
@@ -937,6 +967,11 @@
       <button class="icon-btn" onclick="toggleDrawer()">✕</button>
     </div>
     <div class="drawer-list" id="drawer-items"></div>
+    <div style="padding:1rem 1.25rem; border-top:1px solid rgba(245,197,66,0.18); background:rgba(10,14,40,0.5);">
+      <a href="cavaleiros-de-bronze.html" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; padding:0.75rem 1rem; border-radius:10px; background:rgba(245,197,66,0.15); border:1px solid var(--gold); color:var(--gold2); font-weight:600; text-decoration:none; font-size:0.9rem;">
+        🛡️ Ver os 5 Cavaleiros de Bronze
+      </a>
+    </div>
   </aside>
 
   <script>
