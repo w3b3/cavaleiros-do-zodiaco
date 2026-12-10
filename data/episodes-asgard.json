@@ -1,0 +1,213 @@
+{
+  "etapaId": "etapa-02",
+  "titulo": "Saga de Asgard",
+  "heroImage": "/assets/heroes/asgard.jpg",
+  "subArcos": [
+    {
+      "id": "maldicao-de-hilda",
+      "titulo": "A Maldição de Hilda e os Primeiros Guardiões",
+      "episodios": [
+        {
+          "id": "ep-074",
+          "numero": 74,
+          "titulo": "Inimigos do Extremo Norte! Os Lendários Guerreiros Deuses",
+          "sinopse": "Dominada pelo Anel de Nibelungo, Hilda de Polaris desperta os sete Guerreiros Deuses de Asgard e envia Shido de Mizar para eliminar Atena.",
+          "thumbnail": "/assets/thumbs/asgard/ep-074.jpg"
+        },
+        {
+          "id": "ep-075",
+          "numero": 75,
+          "titulo": "Hilda, a Deusa Enfeitiçada pelo Diabo",
+          "sinopse": "Com a ajuda de Freya, Atena e os Cavaleiros de Bronze chegam a Asgard. Saori usa seu cosmo para conter o degelo polar enquanto o grupo busca as sete Safiras de Odin.",
+          "thumbnail": "/assets/thumbs/asgard/ep-075.jpg"
+        },
+        {
+          "id": "ep-076",
+          "numero": 76,
+          "titulo": "O Cosmo de Thor Está Cheio de Ódio",
+          "sinopse": "Rumo ao Palácio Valhalla, Seiya, Hyoga e Shun são barrados pelo gigante Thor de Phecda, cujo poder brutal e os martelos Mjölnir colocam Pégaso contra a parede.",
+          "thumbnail": "/assets/thumbs/asgard/ep-076.jpg"
+        },
+        {
+          "id": "ep-077",
+          "numero": 77,
+          "titulo": "Thor Morre por Hilda",
+          "sinopse": "Ao lembrar das batalhas nas 12 Casas, Seiya supera o Hércules Titânico e vence Thor. Shiryu se junta ao grupo e revela o segredo da Espada Balmung.",
+          "thumbnail": "/assets/thumbs/asgard/ep-077.jpg"
+        },
+        {
+          "id": "ep-078",
+          "numero": 78,
+          "titulo": "Fenrir! O Lobo do Norte Mostra seus Caninos",
+          "sinopse": "Os Cavaleiros se separam na nevasca. Junto às cachoeiras congeladas, Shiryu encontra Fenrir de Alioth e sua matilha feroz, sofrendo um golpe direto nos olhos.",
+          "thumbnail": "/assets/thumbs/asgard/ep-078.jpg"
+        },
+        {
+          "id": "ep-079",
+          "numero": 79,
+          "titulo": "Pobres Lobos do Norte",
+          "sinopse": "Mesmo cego temporariamente, Shiryu tenta convencer Fenrir de que Hilda está sob controle maligno, mas o Guerreiro Deus revela o passado trágico que destruiu sua confiança nos humanos.",
+          "thumbnail": "/assets/thumbs/asgard/ep-079.jpg"
+        },
+        {
+          "id": "ep-080",
+          "numero": 80,
+          "titulo": "Lamentos do Gelo",
+          "sinopse": "Sem conseguir superar a velocidade de Fenrir e seus lobos no mano a mano, Shiryu dispara o Cólera do Dragão contra a cachoeira congelada para encerrar a luta sob uma avalanche.",
+          "thumbnail": "/assets/thumbs/asgard/ep-080.jpg"
+        }
+      ]
+    },
+    {
+      "id": "fogo-gelo-harpa",
+      "titulo": "Fogo, Gelo e a Harpa Mortal",
+      "episodios": [
+        {
+          "id": "ep-081",
+          "numero": 81,
+          "titulo": "A Batalha Mortal de Freya",
+          "sinopse": "Hagen de Merak intercepta Hyoga, enfurecido por acreditar que o Cisne manipulou Freya. A luta começa na neve, mas Hagen leva o combate para seu território secreto.",
+          "thumbnail": "/assets/thumbs/asgard/ep-081.jpg"
+        },
+        {
+          "id": "ep-082",
+          "numero": 82,
+          "titulo": "Cisne, Erga-se do Inferno Ardente",
+          "sinopse": "Dentro de uma caverna vulcânica, o calor extremo enfraquece Hyoga diante do Raio de Fogo de Hagen. Mesmo com o apelo desesperado de Freya, o duelo segue até o fim.",
+          "thumbnail": "/assets/thumbs/asgard/ep-082.jpg"
+        },
+        {
+          "id": "ep-083",
+          "numero": 83,
+          "titulo": "Harpa Misteriosa! Prelúdio Tenta Enviar Shun Para a Morte",
+          "sinopse": "Atraído por uma melodia melancólica entre ruínas antigas, Shun encontra Mime de Benetnasch. As correntes de Andrômeda se recusam a atacar o sereno harpista.",
+          "thumbnail": "/assets/thumbs/asgard/ep-083.jpg"
+        },
+        {
+          "id": "ep-084",
+          "numero": 84,
+          "titulo": "Condenado à Morte! Réquiem de Cordas",
+          "sinopse": "Envolto pelas ilusões sonoras de Mime, Shun tenta reagir com a Tempestade Nebulosa, mas cai preso no mortal Réquiem de Cordas até a chegada providencial de Ikki.",
+          "thumbnail": "/assets/thumbs/asgard/ep-084.jpg"
+        },
+        {
+          "id": "ep-085",
+          "numero": 85,
+          "titulo": "Um Guerreiro Triste e Corajoso",
+          "sinopse": "Ikki de Fênix assume o combate contra Mime e usa o Golpe Fantasma para expor a verdade oculta na memória do adversário: o trágico destino de seu pai adotivo, Folken.",
+          "thumbnail": "/assets/thumbs/asgard/ep-085.jpg"
+        },
+        {
+          "id": "ep-086",
+          "numero": 86,
+          "titulo": "Fênix e suas Asas Ardentes",
+          "sinopse": "Libertado de sua própria negação, Mime enfrenta Ikki com toda a sua fúria. Em um choque final de cosmos, Fênix derrota o harpista, que parte finalmente em paz.",
+          "thumbnail": "/assets/thumbs/asgard/ep-086.jpg"
+        }
+      ]
+    },
+    {
+      "id": "megrez-e-mizar",
+      "titulo": "A Armadilha de Megrez e os Gêmeos de Mizar",
+      "episodios": [
+        {
+          "id": "ep-087",
+          "numero": 87,
+          "titulo": "A Couraça Ametista",
+          "sinopse": "O astuto Alberich de Megrez embosca Marin na floresta e a aprisiona em uma couraça de ametista. Ao chegar para resgatá-la, Seiya cai na mesma armadilha.",
+          "thumbnail": "/assets/thumbs/asgard/ep-087.jpg"
+        },
+        {
+          "id": "ep-088",
+          "numero": 88,
+          "titulo": "A Espada de Fogo! A Ambição Maligna",
+          "sinopse": "Depois de selar Seiya, Alberich revela seu plano secreto de tomar o poder de Hilda e enfrenta Hyoga usando sua Espada de Fogo e a inteligência fria em combate.",
+          "thumbnail": "/assets/thumbs/asgard/ep-088.jpg"
+        },
+        {
+          "id": "ep-089",
+          "numero": 89,
+          "titulo": "O Sacrifício para o Mal! A Floresta dos Espíritos",
+          "sinopse": "Com Hyoga à beira de ser aprisionado, Shiryu surge para desafiar Alberich. O Guerreiro Deus invoca a Unidade da Natureza, voltando toda a floresta contra o Dragão.",
+          "thumbnail": "/assets/thumbs/asgard/ep-089.jpg"
+        },
+        {
+          "id": "ep-090",
+          "numero": 90,
+          "titulo": "Não Olhe para Trás, Seiya!",
+          "sinopse": "Lembrando-se da antiga luta do Mestre Ancião contra um ancestral de Alberich, Shiryu encontra a brecha para quebrar a técnica de Megrez e libertar seus amigos.",
+          "thumbnail": "/assets/thumbs/asgard/ep-090.jpg"
+        },
+        {
+          "id": "ep-091",
+          "numero": 91,
+          "titulo": "O Segredo de Shido de Mizar",
+          "sinopse": "Os Cavaleiros enfim alcançam o interior do Palácio Valhalla, onde Shido de Mizar aguarda. Enquanto Shun enfrenta as garras gélidas do inimigo, uma sombra oculta observa a luta.",
+          "thumbnail": "/assets/thumbs/asgard/ep-091.jpg"
+        },
+        {
+          "id": "ep-092",
+          "numero": 92,
+          "titulo": "Shun, Tente um Último Golpe!",
+          "sinopse": "Pressionado pelo Impulso Azul de Shido, Shun libera todo o poder da Tempestade Nebulosa para derrotar o Tigre Negro — sem imaginar que não estava lutando contra apenas um inimigo.",
+          "thumbnail": "/assets/thumbs/asgard/ep-092.jpg"
+        },
+        {
+          "id": "ep-093",
+          "numero": 93,
+          "titulo": "Bado e Shido, os Gêmeos do Destino",
+          "sinopse": "Bado de Alcor, a estrela sombra e irmão gêmeo de Shido, surge para derrubar Shun. Ikki chega para enfrentá-lo e descobre a dura lei de Asgard que separou os dois irmãos.",
+          "thumbnail": "/assets/thumbs/asgard/ep-093.jpg"
+        },
+        {
+          "id": "ep-094",
+          "numero": 94,
+          "titulo": "Laços de Irmãos",
+          "sinopse": "Em um duelo emocional contra Ikki, Bado percebe o amor silencioso que Shido sempre nutriu por ele. Com o último sacrifício do irmão caído, Bado abandona a luta levando o corpo de Shido.",
+          "thumbnail": "/assets/thumbs/asgard/ep-094.jpg"
+        }
+      ]
+    },
+    {
+      "id": "palacio-valhalla",
+      "titulo": "O Clímax no Palácio Valhalla",
+      "episodios": [
+        {
+          "id": "ep-095",
+          "numero": 95,
+          "titulo": "O Herói da Lenda Reviveu!",
+          "sinopse": "Na entrada do altar de Odin, os Cavaleiros enfrentam Siegfried de Dubhe, o mais poderoso Guerreiro Deus, detentor de um corpo lendário aparentemente invulnerável.",
+          "thumbnail": "/assets/thumbs/asgard/ep-095.jpg"
+        },
+        {
+          "id": "ep-096",
+          "numero": 96,
+          "titulo": "Dragões em Luta",
+          "sinopse": "Shiryu enfrenta Siegfried em um choque de dragões e se sacrifica para expor o único ponto fraco do guerreiro nórdico, dando a Seiya a chance decisiva de atingi-lo.",
+          "thumbnail": "/assets/thumbs/asgard/ep-096.jpg"
+        },
+        {
+          "id": "ep-097",
+          "numero": 97,
+          "titulo": "Um Bruxo do Mar! A Canção da Morte",
+          "sinopse": "Sorento de Sirene, um General Marina de Poseidon, surge revelando que manipulou Hilda. Despertando para a verdade, Siegfried entrega sua safira a Seiya e se sacrifica levando Sorento aos céus.",
+          "thumbnail": "/assets/thumbs/asgard/ep-097.jpg"
+        },
+        {
+          "id": "ep-098",
+          "numero": 98,
+          "titulo": "A Milagrosa Aparição da Armadura de Odin",
+          "sinopse": "Com as sete Safiras de Odin reunidas diante da estátua do deus, Seiya é envolvido pela lendária Armadura de Odin e empunha a Espada Balmung no confronto final contra Hilda.",
+          "thumbnail": "/assets/thumbs/asgard/ep-098.jpg"
+        },
+        {
+          "id": "ep-099",
+          "numero": 99,
+          "titulo": "Atena! Minha Oração por Você",
+          "sinopse": "Seiya destrói o Anel de Nibelungo sem ferir Hilda, que volta a si e reza para deter o degelo de Asgard. Mas a paz dura pouco: uma onda gigante arrasta Atena para o fundo do mar.",
+          "thumbnail": "/assets/thumbs/asgard/ep-099.jpg"
+        }
+      ]
+    }
+  ]
+}

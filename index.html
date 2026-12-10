@@ -506,6 +506,78 @@
       background: rgba(25, 33, 85, 0.82);
     }
 
+    .episode-progress-mini {
+      background: rgba(5, 6, 15, 0.42);
+      border: 1px solid rgba(245, 197, 66, 0.18);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .episode-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+
+    .episode-progress-count {
+      font-weight: 700;
+      color: var(--gold2);
+    }
+
+    .episode-progress-next {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .episode-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .episode-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b8860b, var(--gold), var(--gold2));
+      transition: width 0.3s ease;
+    }
+
+    .slide-action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .episode-detail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      color: #1a1300;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(245, 197, 66, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .episode-detail-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(245, 197, 66, 0.4);
+    }
+
     /* SKIP SLIDE */
     .skip-slide-grid {
       display: grid;
@@ -842,6 +914,9 @@
       <span class="slide-num-pill" id="slide-indicator">01 / 14</span>
     </div>
     <div class="top-actions">
+      <a href="etapa.html?etapa=etapa-01" class="icon-btn" style="text-decoration:none; color:var(--gold2); display:inline-flex; align-items:center; gap:0.4rem;" title="Abrir rastreador de episódios">
+        📺 <span class="desktop-only">Episódios</span>
+      </a>
       <a href="cavaleiros-de-bronze.html" class="icon-btn" style="text-decoration:none; color:var(--gold2); display:inline-flex; align-items:center; gap:0.4rem;" title="Conheça os 5 Cavaleiros de Bronze">
         🛡️ <span class="desktop-only">Cavaleiros de Bronze</span>
       </a>
@@ -967,14 +1042,25 @@
       <button class="icon-btn" onclick="toggleDrawer()">✕</button>
     </div>
     <div class="drawer-list" id="drawer-items"></div>
-    <div style="padding:1rem 1.25rem; border-top:1px solid rgba(245,197,66,0.18); background:rgba(10,14,40,0.5);">
+    <div style="padding:1rem 1.25rem; border-top:1px solid rgba(245,197,66,0.18); background:rgba(10,14,40,0.5); display:flex; flex-direction:column; gap:0.55rem;">
+      <a href="etapa.html?etapa=etapa-01" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; padding:0.75rem 1rem; border-radius:10px; background:linear-gradient(135deg, var(--gold2), var(--gold)); color:#1a1300; font-weight:700; text-decoration:none; font-size:0.9rem;">
+        📺 Rastreador de Episódios
+      </a>
       <a href="cavaleiros-de-bronze.html" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; padding:0.75rem 1rem; border-radius:10px; background:rgba(245,197,66,0.15); border:1px solid var(--gold); color:var(--gold2); font-weight:600; text-decoration:none; font-size:0.9rem;">
         🛡️ Ver os 5 Cavaleiros de Bronze
       </a>
     </div>
   </aside>
 
-  <script>
+  <script type="module">
+    import { ROTEIRO_STAGES, STAGE_LABELS, fetchAllEpisodeDocs } from './js/stages-catalog.js';
+    import {
+      mergeCatalogWithStages,
+      computeStageProgress,
+      formatEpisodeNumber,
+      createProgressStore,
+    } from './js/episodes-model.js';
+
     // ===== DADOS =====
     const icons = {
       serie: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="28" rx="4" fill="none" stroke="#7aa8ff" stroke-width="2.5"/><path d="M16 43h16M24 37v6" stroke="#7aa8ff" stroke-width="2.5"/><path d="M20 17l10 6-10 6z" fill="#7aa8ff"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></path></svg>`,
@@ -983,19 +1069,16 @@
       ona: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 L14 14 L24 24 L34 14 L40 40Z" fill="none" stroke="#4ee2b0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="14" cy="11" r="3" fill="#4ee2b0"/><circle cx="34" cy="11" r="3" fill="#4ee2b0"/><circle cx="24" cy="21" r="3" fill="#4ee2b0"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle></svg>`
     };
 
-    const roteiro = [
-      { id: "santuario", t: "Saga do Santuário", here: true, k: "serie", f: "Série clássica · ep. 1 a 73", p: "O coração da franquia: torneio galáctico, cavaleiros negros e de prata, culminando na subida inesquecível das 12 Casas do Zodíaco.", w: "Ponto de partida oficial e fundamental para toda a jornada." },
-      { id: "filme-eris", t: "Filme 1: O Santo Guerreiro (Éris)", k: "filme", f: "Filme · 45 min", p: "Rápido, nostálgico e divertido; Seiya e os amigos enfrentam os Cavaleiros Fantasmas sob o comando da Deusa da Discórdia.", w: "Logo após as 12 Casas (sessão leve de transição antes de Asgard)." },
-      { id: "filme-asgard", t: "Filme 2: A Grande Batalha dos Deuses", k: "filme", f: "Filme · 45 min", p: "Batalha nas terras congeladas contra os guerreiros de Durval; serviu de protótipo visual e conceitual para a saga seguinte.", w: "Logo antes de iniciar a Saga de Asgard." },
-      { id: "saga-asgard", t: "Saga de Asgard", k: "serie", f: "Série clássica · ep. 74 a 99", p: "Apesar de não existir no mangá, tem os Guerreiros Deuses com as histórias dramáticas mais profundas e bem escritas da animação.", w: "Sequência direta do Santuário (continuidade recomendada)." },
-      { id: "saga-poseidon", t: "Saga de Poseidon", k: "serie", f: "Série clássica · ep. 100 a 114", p: "Conflito subaquático pelos pilares dos sete mares contra os Generais Marinas; encerra a era de ouro exibida na TV Manchete.", w: "Logo após Asgard." },
-      { id: "filme-abel", t: "Filme 3: A Lenda dos Defensores de Atena (Abel)", k: "filme", f: "Filme · 75 min", p: "O ápice técnico do traço clássico de Shingo Araki: Cavaleiros de Ouro ressuscitados, ritmo ágil e trilha sonora magistral de Seiji Yokoyama.", w: "Logo após Poseidon (o melhor momento para assistir ao melhor filme)." },
-      { id: "filme-lucifer", t: "Filme 4: Os Guerreiros do Armagedon (Lúcifer)", k: "filme", f: "Filme · 45 min", p: "Filme curto e sombrio; encerra o ciclo de longas clássicos dos anos 80 e 90 com a vitória sobre o anjo caído.", w: "Opcional, logo antes de entrar na Saga de Hades." },
-      { id: "hades-santuario", t: "Saga de Hades: Santuário", k: "ova", f: "OVA · 13 episódios", p: "O auge da animação remasterizada; foco total nas lutas táticas, sacrifícios e dramas profundos dos Cavaleiros de Ouro.", w: "Imediatamente após Poseidon / Abel." },
-      { id: "hades-inferno-eliseos", t: "Saga de Hades: Inferno e Elíseos", k: "ova", f: "OVA · 18 episódios", p: "Encerramento definitivo da história clássica original, levando a guerra santa até os Campos Elíseos e o despertar final de Atena.", w: "Sequência direta de Hades Santuário." },
-      { id: "soul-of-gold", t: "Alma de Ouro (Soul of Gold)", k: "ona", f: "Série/ONA · 13 episódios", p: "Foca exclusivamente nos 12 Cavaleiros de Ouro despertando em Asgard com armaduras divinas douradas.", w: "Após o ep. 12 de Hades Inferno (ou após concluir Hades)." },
-      { id: "lost-canvas", t: "The Lost Canvas", k: "ova", f: "Série de OVAs · 26 episódios", p: "A Guerra Santa anterior (século XVIII); produção da TMS com padrão de arte cinematográfico e Cavaleiros de Ouro no auge de seu poder.", w: "Assistir como prequela independente após terminar o clássico." }
-    ];
+    const roteiro = ROTEIRO_STAGES.map((stage) => ({
+      etapaId: stage.etapaId,
+      id: stage.slug,
+      t: stage.titulo,
+      here: stage.aqui,
+      k: stage.tipo,
+      f: stage.formato,
+      p: stage.sinopse,
+      w: stage.ondeEncaixar,
+    }));
 
     const skip = [
       ["Prólogo do Céu (Filme 5)", "Ritmo excessivamente contemplativo e pontas soltas devido ao cancelamento da trilogia planejada na época."],
@@ -1041,10 +1124,24 @@
               <span class="context-label">📍 Onde Encaixar na Maratona</span>
               <span class="context-text">${r.w}</span>
             </div>
+            <div class="episode-progress-mini" id="ep-progress-${r.id}" hidden>
+              <div class="episode-progress-top">
+                <span class="episode-progress-count" id="ep-count-${r.id}"></span>
+                <span class="episode-progress-next" id="ep-next-${r.id}"></span>
+              </div>
+              <div class="episode-progress-track">
+                <div class="episode-progress-fill" id="ep-fill-${r.id}"></div>
+              </div>
+            </div>
             <div class="slide-actions">
-              <button class="watch-toggle-btn" id="btn-${r.id}" onclick="toggleWatched('${r.id}')" aria-pressed="false">
-                Marcar como visto
-              </button>
+              <div class="slide-action-group">
+                <a class="episode-detail-link" href="etapa.html?etapa=${r.etapaId}">
+                  📺 Ver Episódios
+                </a>
+                <button class="watch-toggle-btn" id="btn-${r.id}" onclick="toggleWatched('${r.id}')" aria-pressed="false">
+                  Marcar como visto
+                </button>
+              </div>
               <span class="watched-tag">✦ Concluído</span>
             </div>
           </article>
@@ -1284,20 +1381,82 @@
       });
     }
 
+    const episodeStore = createProgressStore(typeof localStorage !== "undefined" ? localStorage : null);
+    let episodesCatalog = null;
+
+    function renderEpisodeSummaries() {
+      if (!episodesCatalog) return;
+      const watchedEpisodes = episodeStore.getWatchedEpisodes();
+      episodesCatalog.etapas.forEach(etapa => {
+        const box = document.getElementById(`ep-progress-${etapa.slug}`);
+        if (!box) return;
+        const prog = computeStageProgress(etapa, watchedEpisodes);
+        if (prog.total === 0) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+        const countEl = document.getElementById(`ep-count-${etapa.slug}`);
+        const nextEl = document.getElementById(`ep-next-${etapa.slug}`);
+        const fillEl = document.getElementById(`ep-fill-${etapa.slug}`);
+        if (countEl) {
+          countEl.textContent = `${prog.watched} / ${prog.total} episódios vistos • ${prog.percent}%`;
+        }
+        if (nextEl) {
+          nextEl.textContent = prog.nextEpisode
+            ? `▶ Próximo: Ep. ${formatEpisodeNumber(prog.nextEpisode.numero)}`
+            : "✓ Todos os episódios vistos";
+        }
+        if (fillEl) {
+          fillEl.style.width = `${prog.percent}%`;
+        }
+      });
+    }
+
     window.toggleWatched = function(id) {
       let watched = getWatched();
-      if (watched.includes(id)) {
-        watched = watched.filter(x => x !== id);
-      } else {
+      const willWatch = !watched.includes(id);
+      if (willWatch) {
         watched.push(id);
+      } else {
+        watched = watched.filter(x => x !== id);
       }
       saveWatched(watched);
+
+      if (episodesCatalog) {
+        const etapa = episodesCatalog.etapas.find(e => e.slug === id || e.etapaId === id);
+        if (etapa && etapa.subArcos.length > 0) {
+          const epSet = episodeStore.getWatchedEpisodes();
+          etapa.subArcos.forEach(arc => {
+            arc.episodios.forEach(ep => {
+              if (willWatch) epSet.add(ep.id);
+              else epSet.delete(ep.id);
+            });
+          });
+          episodeStore.saveWatchedEpisodes(epSet);
+        }
+      }
+
       updateWatchedUI();
+      renderEpisodeSummaries();
     };
 
     // Inicialização
     updateWatchedUI();
     checkHash();
+
+    fetchAllEpisodeDocs()
+      .then(docs => {
+        if (!docs.length) return;
+        episodesCatalog = mergeCatalogWithStages(docs, ROTEIRO_STAGES);
+        renderEpisodeSummaries();
+      })
+      .catch(() => {});
+
+    window.addEventListener("pageshow", () => {
+      updateWatchedUI();
+      renderEpisodeSummaries();
+    });
 
     // ===== FUNDO ESTELAR CÓSMICO =====
     const c = document.getElementById("stars");

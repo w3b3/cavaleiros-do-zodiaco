@@ -1,0 +1,242 @@
+{
+  "etapaId": "etapa-04",
+  "titulo": "Saga de Hades",
+  "heroImage": "/assets/heroes/hades.jpg",
+  "subArcos": [
+    {
+      "id": "hades-santuario",
+      "titulo": "Fase Santuário",
+      "episodios": [
+        {
+          "id": "ep-115",
+          "numero": 115,
+          "titulo": "O Início de uma Nova Guerra Santa",
+          "sinopse": "O selo das 108 Estrelas Malignas se rompe após 243 anos. Na Casa de Áries, Mu se depara com antigos Cavaleiros de Ouro ressuscitados como Espectros de Hades.",
+          "thumbnail": "/assets/thumbs/hades/ep-115.jpg"
+        },
+        {
+          "id": "ep-116",
+          "numero": 116,
+          "titulo": "O Lamento dos Três",
+          "sinopse": "Seiya tenta ajudar Mu, mas é teletransportado para longe por ordem de Atena. Em meio à invasão, Saga, Camus e Shura revelam-se entre os renegados com lágrimas de sangue.",
+          "thumbnail": "/assets/thumbs/hades/ep-116.jpg"
+        },
+        {
+          "id": "ep-117",
+          "numero": 117,
+          "titulo": "A Sombra dos Mortos",
+          "sinopse": "Shion de Áries imobiliza Mu para que os renegados avancem pelas 12 Casas. Na Casa de Touro, Aldebaran enfrenta um ataque mortal e traiçoeiro de Niobe de Deep.",
+          "thumbnail": "/assets/thumbs/hades/ep-117.jpg"
+        },
+        {
+          "id": "ep-118",
+          "numero": 118,
+          "titulo": "A Penitência do Imortal",
+          "sinopse": "Kanon assume a proteção da Casa de Gêmeos para enfrentar o irmão Saga com ilusões, enquanto Milo de Escorpião coloca à prova a lealdade do antigo Dragão Marinho.",
+          "thumbnail": "/assets/thumbs/hades/ep-118.jpg"
+        },
+        {
+          "id": "ep-119",
+          "numero": 119,
+          "titulo": "Dívidas do Passado",
+          "sinopse": "Enquanto Shiryu, Hyoga e Shun ignoram o aviso de permanecerem afastados e correm para o Santuário, os renegados caem nas ilusões criadas por Shaka na Casa de Câncer.",
+          "thumbnail": "/assets/thumbs/hades/ep-119.jpg"
+        },
+        {
+          "id": "ep-120",
+          "numero": 120,
+          "titulo": "O Reencontro com o Antigo Guerreiro",
+          "sinopse": "O Mestre Ancião chega à Casa de Áries para encarar seu velho amigo Shion. Em um momento lendário, Dohko recupera sua juventude e veste a Armadura de Ouro de Libra.",
+          "thumbnail": "/assets/thumbs/hades/ep-120.jpg"
+        },
+        {
+          "id": "ep-121",
+          "numero": 121,
+          "titulo": "O Ataque dos Espectros",
+          "sinopse": "Mu descobre o sacrifício de Aldebaran na Casa de Touro e derrota Niobe. Ao avançar para a Casa de Câncer, ele é interceptado pelas fadas mortais de Myu de Papillon.",
+          "thumbnail": "/assets/thumbs/hades/ep-121.jpg"
+        },
+        {
+          "id": "ep-122",
+          "numero": 122,
+          "titulo": "Momento de Hesitação",
+          "sinopse": "Enquanto Mu derrota a forma final de Myu, um grupo de Espectros invade a Casa de Leão. Aiolia massacra os invasores, mas pressente cosmos conhecidos ocultos entre eles.",
+          "thumbnail": "/assets/thumbs/hades/ep-122.jpg"
+        },
+        {
+          "id": "ep-123",
+          "numero": 123,
+          "titulo": "Além do Orgulho",
+          "sinopse": "Na Casa de Virgem, Shaka desmascara Saga, Camus e Shura disfarçados de Espectros e os conduz ao Jardim das Árvores Salas Gêmeas para um combate mortal.",
+          "thumbnail": "/assets/thumbs/hades/ep-123.jpg"
+        },
+        {
+          "id": "ep-124",
+          "numero": 124,
+          "titulo": "O Choque das Forças Douradas",
+          "sinopse": "Privados dos sentidos pelo Tesouro do Céu, Saga, Camus e Shura recorrem à técnica proibida Exclamação de Atena contra Shaka, que deixa uma mensagem enigmática antes de partir.",
+          "thumbnail": "/assets/thumbs/hades/ep-124.jpg"
+        },
+        {
+          "id": "ep-125",
+          "numero": 125,
+          "titulo": "O Abalo do Santuário",
+          "sinopse": "Mu, Aiolia e Milo enfrentam os três renegados em um choque cataclísmico de duas Exclamações de Atena. Os Cavaleiros de Bronze intervêm para impedir a destruição do Santuário.",
+          "thumbnail": "/assets/thumbs/hades/ep-125.jpg"
+        },
+        {
+          "id": "ep-126",
+          "numero": 126,
+          "titulo": "A Armadura de Atena",
+          "sinopse": "Atena toma uma decisão chocante com a adaga dourada para alcançar o Submundo. Shion finalmente revela aos Cavaleiros de Bronze o verdadeiro propósito dos renegados e o segredo da Armadura de Atena.",
+          "thumbnail": "/assets/thumbs/hades/ep-126.jpg"
+        },
+        {
+          "id": "ep-127",
+          "numero": 127,
+          "titulo": "Rumo ao Inferno",
+          "sinopse": "Com suas armaduras restauradas pelo sangue de Atena, os Cavaleiros invadem o Castelo de Hades. Após a derrota dos Cavaleiros de Ouro diante de Radamanthys, Seiya e os amigos saltam para o Mundo dos Mortos.",
+          "thumbnail": "/assets/thumbs/hades/ep-127.jpg"
+        }
+      ]
+    },
+    {
+      "id": "hades-inferno",
+      "titulo": "Fase Inferno",
+      "episodios": [
+        {
+          "id": "ep-128",
+          "numero": 128,
+          "titulo": "Cruzem o Rio Aqueronte!",
+          "sinopse": "Ao despertarem o Oitavo Sentido para entrar vivos no Submundo, Seiya e Shun chegam às margens do Rio Aqueronte e negociam a travessia com o ganancioso barqueiro Caronte.",
+          "thumbnail": "/assets/thumbs/hades/ep-128.jpg"
+        },
+        {
+          "id": "ep-129",
+          "numero": 129,
+          "titulo": "O Tribunal Silencioso",
+          "sinopse": "Na Primeira Prisão, Seiya e Shun enfrentam Lune de Balron, que julga os pecados dos mortos no lugar de Minos, até a chegada de Kanon de Gêmeos para virar o jogo.",
+          "thumbnail": "/assets/thumbs/hades/ep-129.jpg"
+        },
+        {
+          "id": "ep-130",
+          "numero": 130,
+          "titulo": "Orfeu, o Lendário Cavaleiro",
+          "sinopse": "Na Segunda Prisão, Seiya e Shun enfrentam Faraó de Esfinge e seu cão Cérbero, mas são salvos por Orfeu de Lira, um lendário Cavaleiro de Prata que vive no Inferno por amor a Eurídice.",
+          "thumbnail": "/assets/thumbs/hades/ep-130.jpg"
+        },
+        {
+          "id": "ep-131",
+          "numero": 131,
+          "titulo": "A Triste Melodia de Orfeu",
+          "sinopse": "Ao descobrir que Pandora e Faraó armaram a armadilha que petrificou Eurídice, Orfeu derrota Faraó em um duelo musical e decide conduzir Seiya e Shun até o trono de Hades.",
+          "thumbnail": "/assets/thumbs/hades/ep-131.jpg"
+        },
+        {
+          "id": "ep-132",
+          "numero": 132,
+          "titulo": "Hades! A Possessão",
+          "sinopse": "Em Giudecca, Orfeu coloca quase todos para dormir com sua serenata, mas Radamanthys resiste ao golpe. No clímax da emboscada, a verdade vem à tona: o corpo escolhido por Hades é o de Shun.",
+          "thumbnail": "/assets/thumbs/hades/ep-132.jpg"
+        },
+        {
+          "id": "ep-133",
+          "numero": 133,
+          "titulo": "Batalha Violenta! O Caminho para Giudecca",
+          "sinopse": "Enquanto Shiryu, Hyoga e Kanon avançam pelas prisões derrotando Espectros, Kanon fica frente a frente com os três Juízes do Inferno reunidos: Radamanthys, Minos e Aiacos.",
+          "thumbnail": "/assets/thumbs/hades/ep-133.jpg"
+        },
+        {
+          "id": "ep-134",
+          "numero": 134,
+          "titulo": "O Castigo Divino! O Grande Eclipse",
+          "sinopse": "Ikki surge na Quinta Prisão para enfrentar Aiacos de Garuda, enquanto Hades inicia o Grande Eclipse — alinhando os planetas para mergulhar a Terra em trevas eternas.",
+          "thumbnail": "/assets/thumbs/hades/ep-134.jpg"
+        },
+        {
+          "id": "ep-135",
+          "numero": 135,
+          "titulo": "Ikki! O Golpe da Lamentação",
+          "sinopse": "Transportado até Giudecca por Pandora, Ikki tenta expulsar o espírito de Hades do corpo de Shun. Mesmo com o irmão lutando internamente, Ikki hesita em desferir o golpe fatal e cai derrotado.",
+          "thumbnail": "/assets/thumbs/hades/ep-135.jpg"
+        },
+        {
+          "id": "ep-136",
+          "numero": 136,
+          "titulo": "Atena Arrisca a Própria Vida",
+          "sinopse": "Atena e Shaka chegam a Giudecca. Com seu sangue divino, Saori liberta Shun da possessão de Hades, mas o espírito do deus a arrasta para além do Muro das Lamentações.",
+          "thumbnail": "/assets/thumbs/hades/ep-136.jpg"
+        },
+        {
+          "id": "ep-137",
+          "numero": 137,
+          "titulo": "Desespero! O Muro das Lamentações",
+          "sinopse": "Seiya escapa do inferno congelado de Cócito com a ajuda de Mu, Aiolia e Milo. Diante do indestrutível Muro das Lamentações, Shaka descobre que apenas a luz do sol pode derrubá-lo.",
+          "thumbnail": "/assets/thumbs/hades/ep-137.jpg"
+        },
+        {
+          "id": "ep-138",
+          "numero": 138,
+          "titulo": "Reúnam-se, Armaduras de Ouro!",
+          "sinopse": "No último ato de redenção, Kanon envia a Armadura de Gêmeos para Giudecca e se sacrifica contra Radamanthys. Todas as doze Armaduras de Ouro enfim se reúnem diante do muro.",
+          "thumbnail": "/assets/thumbs/hades/ep-138.jpg"
+        },
+        {
+          "id": "ep-139",
+          "numero": 139,
+          "titulo": "Adeus, Cavaleiros de Ouro!",
+          "sinopse": "Os doze Cavaleiros de Ouro concentram todo o seu cosmo na flecha de Sagitário para criar a luz do sol e destruir o Muro das Lamentações, sacrificando suas vidas para abrir caminho aos Cavaleiros de Bronze.",
+          "thumbnail": "/assets/thumbs/hades/ep-139.jpg"
+        }
+      ]
+    },
+    {
+      "id": "hades-eliseos",
+      "titulo": "Fase Elíseos",
+      "episodios": [
+        {
+          "id": "ep-140",
+          "numero": 140,
+          "titulo": "Rumo aos Campos Elíseos!",
+          "sinopse": "Após atravessarem a hiperdimensão, Seiya chega ao paraíso dos Campos Elíseos, enquanto Shiryu e Hyoga ficam para trás na abertura do muro para conter os últimos Espectros e Minos de Grifo.",
+          "thumbnail": "/assets/thumbs/hades/ep-140.jpg"
+        },
+        {
+          "id": "ep-141",
+          "numero": 141,
+          "titulo": "O Panteão da Morte e do Sono",
+          "sinopse": "Nos Elíseos, Seiya enfrenta Thanatos, o Deus da Morte, e descobre que Atena está aprisionada em um vaso que drena seu sangue. No Submundo, Pandora confia sua pulseira a Ikki antes de morrer.",
+          "thumbnail": "/assets/thumbs/hades/ep-141.jpg"
+        },
+        {
+          "id": "ep-142",
+          "numero": 142,
+          "titulo": "Reforços Dourados",
+          "sinopse": "Thanatos tenta matar Seika, a irmã de Seiya, à distância no Santuário, mas os amigos a protegem. No instante mais sombrio, Poseidon envia cinco Armaduras de Ouro através das dimensões para ajudar os heróis.",
+          "thumbnail": "/assets/thumbs/hades/ep-142.jpg"
+        },
+        {
+          "id": "ep-143",
+          "numero": 143,
+          "titulo": "As Lendárias Armaduras Divinas",
+          "sinopse": "Mesmo as Armaduras de Ouro são despedaçadas por Thanatos. Ao elevar seu cosmo ao extremo sobre o sangue de Atena, Seiya desperta a lendária Armadura Divina de Pégaso e derrota o Deus da Morte.",
+          "thumbnail": "/assets/thumbs/hades/ep-143.jpg"
+        },
+        {
+          "id": "ep-144",
+          "numero": 144,
+          "titulo": "O Despertar do Mito",
+          "sinopse": "Enquanto Shiryu e Hyoga despertam suas Armaduras Divinas para deter Hypnos, o Deus do Sono, Seiya e Ikki chegam ao templo de Hades e testemunham o despertar do verdadeiro corpo do Imperador do Submundo.",
+          "thumbnail": "/assets/thumbs/hades/ep-144.jpg"
+        },
+        {
+          "id": "ep-145",
+          "numero": 145,
+          "titulo": "Para um Mundo Onde a Luz Transborda",
+          "sinopse": "Com todos vestindo Armaduras Divinas, Seiya entrega a Armadura de Atena a Saori. Na batalha final contra Hades, Seiya se sacrifica para proteger a deusa, que atravessa o deus das trevas com seu báculo e encerra a Guerra Santa.",
+          "thumbnail": "/assets/thumbs/hades/ep-145.jpg"
+        }
+      ]
+    }
+  ]
+}

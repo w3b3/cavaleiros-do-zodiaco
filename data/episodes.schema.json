@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cavaleiros.brasileiro.ca/data/episodes.schema.json",
+  "title": "Catálogo de Episódios — Cavaleiros do Zodíaco",
+  "description": "Schema desacoplado para etapas da maratona, sub-arcos e episódios individuais. Aceita uma etapa única, um array de etapas ou um objeto { etapas: [...] }.",
+  "oneOf": [
+    { "$ref": "#/$defs/etapa" },
+    {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/etapa" }
+    },
+    {
+      "type": "object",
+      "required": ["etapas"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "etapas": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/etapa" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "etapa": {
+      "type": "object",
+      "required": ["etapaId", "titulo", "heroImage", "subArcos"],
+      "properties": {
+        "etapaId": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string" },
+        "etapaNumero": { "type": "integer", "minimum": 1 },
+        "totalEtapas": { "type": "integer", "minimum": 1 },
+        "tipo": { "type": "string", "enum": ["serie", "filme", "ova", "ona"] },
+        "formato": { "type": "string" },
+        "aqui": { "type": "boolean" },
+        "titulo": { "type": "string", "minLength": 1 },
+        "sinopse": { "type": "string" },
+        "ondeEncaixar": { "type": "string" },
+        "heroImage": { "type": "string" },
+        "subArcos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/subArco" }
+        }
+      }
+    },
+    "subArco": {
+      "type": "object",
+      "required": ["id", "titulo", "episodios"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "titulo": { "type": "string", "minLength": 1 },
+        "tema": { "type": "string", "enum": ["cosmo", "violet", "silver", "gold", "crimson", "emerald"] },
+        "episodios": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/episodio" }
+        }
+      }
+    },
+    "episodio": {
+      "type": "object",
+      "required": ["id", "numero", "titulo", "sinopse", "thumbnail"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "numero": { "type": "integer", "minimum": 1 },
+        "titulo": { "type": "string", "minLength": 1 },
+        "sinopse": { "type": "string" },
+        "thumbnail": { "type": "string" }
+      }
+    }
+  }
+}

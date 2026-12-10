@@ -1,0 +1,130 @@
+{
+  "etapaId": "etapa-03",
+  "titulo": "Saga de Poseidon",
+  "heroImage": "/assets/heroes/poseidon.jpg",
+  "subArcos": [
+    {
+      "id": "invasao-santuario-submarino",
+      "titulo": "A Invasão ao Santuário Submarino",
+      "episodios": [
+        {
+          "id": "ep-100",
+          "numero": 100,
+          "titulo": "Poseidon, o Imperador do Oceano",
+          "sinopse": "Enquanto chuvas torrenciais ameaçam inundar a Terra, Atena aceita ficar aprisionada no Pilar Principal para conter o dilúvio. Seiya e Shun mergulham rumo ao Santuário Submarino.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-100.jpg"
+        },
+        {
+          "id": "ep-101",
+          "numero": 101,
+          "titulo": "Destruam Todos os Pilares dos Sete Mares!",
+          "sinopse": "Para alcançar Atena, os Cavaleiros precisam derrubar os sete pilares que sustentam os oceanos. Seiya encara Bian de Cavalo Marinho no Pilar do Pacífico Norte.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-101.jpg"
+        },
+        {
+          "id": "ep-102",
+          "numero": 102,
+          "titulo": "O Misterioso Brilho Dourado da Armadura de Bronze",
+          "sinopse": "Ao elevar seu cosmo contra Bian, a armadura de Seiya brilha como ouro graças ao sangue dos Cavaleiros de Ouro. Kiki chega trazendo as armas de Libra para destruir o primeiro pilar.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-102.jpg"
+        },
+        {
+          "id": "ep-103",
+          "numero": 103,
+          "titulo": "Shun é Atacado Pelas Seis Bestas de Scylla",
+          "sinopse": "No Pilar do Pacífico Sul, Shun enfrenta Io de Scylla e suas seis bestas mitológicas, enquanto Shiryu parte para encarar Krishna de Chrysaor no Oceano Índico.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-103.jpg"
+        },
+        {
+          "id": "ep-104",
+          "numero": 104,
+          "titulo": "Morte às Bestas pela Poderosa Corrente Dourada",
+          "sinopse": "A corrente de Andrômeda se adapta a cada fera de Scylla e brilha em ouro. Io se sacrifica tentando proteger o pilar, mas Shun consegue derrubá-lo com a ajuda das armas de Libra.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-104.jpg"
+        }
+      ]
+    },
+    {
+      "id": "generais-marinas",
+      "titulo": "Os Generais Marinas e as Sombras do Passado",
+      "episodios": [
+        {
+          "id": "ep-105",
+          "numero": 105,
+          "titulo": "Excalibur Habita no Braço de Shiryu",
+          "sinopse": "Com seu escudo perfurado pela lança dourada de Krishna, Shiryu desperta a espada sagrada Excalibur deixada em seu braço por Shura de Capricórnio para virar a batalha.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-105.jpg"
+        },
+        {
+          "id": "ep-106",
+          "numero": 106,
+          "titulo": "Seiya Encontra o seu Ente Mais Querido",
+          "sinopse": "No Pilar do Oceano Antártico, Seiya e Hyoga são surpreendidos por aparições de pessoas amadas. Shiryu supera a barreira cósmica de Krishna e derruba o Pilar do Índico.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-106.jpg"
+        },
+        {
+          "id": "ep-107",
+          "numero": 107,
+          "titulo": "Lymnades, o Malvado",
+          "sinopse": "Kasa de Lymnades explora os sentimentos de Seiya, Hyoga e Shun para derrubá-los sem piedade. Somente o coração endurecido de Ikki de Fênix consegue resistir às suas ilusões.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-107.jpg"
+        },
+        {
+          "id": "ep-108",
+          "numero": 108,
+          "titulo": "Isaak, o Homem que Esqueceu os Sentimentos",
+          "sinopse": "No Pilar do Oceano Ártico, Hyoga fica em choque ao descobrir que o General Marina de Kraken é Isaak, seu antigo amigo de treinamento que ele acreditava estar morto.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-108.jpg"
+        },
+        {
+          "id": "ep-109",
+          "numero": 109,
+          "titulo": "Tome Cuidado Ikki! Outra Triste Batalha Mortal",
+          "sinopse": "Tomado pela culpa, Hyoga enfrenta Isaak e usa a Execução Aurora para vencer o amigo e destruir o pilar. Enquanto isso, Ikki fica frente a frente com o misterioso Dragão Marinho.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-109.jpg"
+        }
+      ]
+    },
+    {
+      "id": "batalha-contra-poseidon",
+      "titulo": "O Despertar do Deus dos Mares",
+      "episodios": [
+        {
+          "id": "ep-110",
+          "numero": 110,
+          "titulo": "Ouça a Bela Canção de Atena!",
+          "sinopse": "Ikki descobre que o Dragão Marinho é Kanon, o irmão gêmeo de Saga, e acaba lançado no Triângulo de Ouro. No Atlântico Sul, Shun luta contra a flauta mortal de Sorento de Sirene.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-110.jpg"
+        },
+        {
+          "id": "ep-111",
+          "numero": 111,
+          "titulo": "Amigos Quando Morrem, Morrem Juntos!",
+          "sinopse": "Shun derrota Sorento com a Tempestade Nebulosa. Seiya, Hyoga e Shiryu chegam ao Templo de Poseidon, mas seus ataques se voltam contra eles até o milagre da Armadura de Sagitário.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-111.jpg"
+        },
+        {
+          "id": "ep-112",
+          "numero": 112,
+          "titulo": "O Mistério do Renascer de Poseidon",
+          "sinopse": "De volta ao Atlântico Norte, Ikki obriga Kanon a revelar como manipulou o despertar de Poseidon anos atrás. Ao descobrir a traição, Sorento decide poupar o caminho de Fênix.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-112.jpg"
+        },
+        {
+          "id": "ep-113",
+          "numero": 113,
+          "titulo": "Flecha Dourada Ataca Poseidon",
+          "sinopse": "Vestindo a Armadura de Sagitário, Seiya protege seus amigos das flechas refletidas e, com o cosmo de todos reunido, acerta o elmo de Poseidon — despertando de vez o verdadeiro deus.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-113.jpg"
+        },
+        {
+          "id": "ep-114",
+          "numero": 114,
+          "titulo": "Viva a Amizade! Longa Vida, Lendários Cavaleiros!",
+          "sinopse": "Hyoga e Shiryu vestem as Armaduras de Aquário e Libra, enquanto Ikki segura Poseidon. Seiya se lança contra o Pilar Principal para libertar Atena, que sela novamente o Imperador dos Mares.",
+          "thumbnail": "/assets/thumbs/poseidon/ep-114.jpg"
+        }
+      ]
+    }
+  ]
+}
