@@ -38,16 +38,21 @@ export async function startStaticServer(rootDir) {
   const server = http.createServer((req, res) => {
     const cleanUrl = (req.url || '/').split('?')[0];
     let relPath = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
-    const fullPath = path.resolve(rootDir, relPath);
+    let fullPath = path.resolve(rootDir, relPath);
     if (!fullPath.startsWith(path.resolve(rootDir))) {
       res.writeHead(403);
       res.end('Forbidden');
       return;
     }
     if (!fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
-      res.writeHead(404);
-      res.end('Not Found');
-      return;
+      const placeholderPath = path.resolve(rootDir, 'assets/placeholder.svg');
+      if (relPath.startsWith('assets/') && fs.existsSync(placeholderPath)) {
+        fullPath = placeholderPath;
+      } else {
+        res.writeHead(404);
+        res.end('Not Found');
+        return;
+      }
     }
     const ext = path.extname(fullPath).toLowerCase();
     res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
