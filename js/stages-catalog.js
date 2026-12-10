@@ -10,6 +10,30 @@ export const STAGE_LABELS = {
   ona: 'ONA',
 };
 
+export const EPISODE_DATA_FILES = [
+  './data/episodes.json',
+  './data/episodes-asgard.json',
+  './data/episodes-poseidon.json',
+  './data/episodes-hades.json',
+];
+
+/**
+ * Fetches all configured episode JSON files in parallel, ignoring missing optional files.
+ */
+export async function fetchAllEpisodeDocs() {
+  const results = await Promise.all(
+    EPISODE_DATA_FILES.map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'no-cache' });
+        return res.ok ? await res.json() : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+  return results.filter(Boolean);
+}
+
 export const ROTEIRO_STAGES = [
   {
     etapaId: 'etapa-01',

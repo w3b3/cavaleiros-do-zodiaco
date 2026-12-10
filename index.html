@@ -1053,7 +1053,7 @@
   </aside>
 
   <script type="module">
-    import { ROTEIRO_STAGES, STAGE_LABELS } from './js/stages-catalog.js';
+    import { ROTEIRO_STAGES, STAGE_LABELS, fetchAllEpisodeDocs } from './js/stages-catalog.js';
     import {
       mergeCatalogWithStages,
       computeStageProgress,
@@ -1445,11 +1445,10 @@
     updateWatchedUI();
     checkHash();
 
-    fetch('./data/episodes.json', { cache: 'no-cache' })
-      .then(res => (res.ok ? res.json() : null))
-      .then(raw => {
-        if (!raw) return;
-        episodesCatalog = mergeCatalogWithStages(raw, ROTEIRO_STAGES);
+    fetchAllEpisodeDocs()
+      .then(docs => {
+        if (!docs.length) return;
+        episodesCatalog = mergeCatalogWithStages(docs, ROTEIRO_STAGES);
         renderEpisodeSummaries();
       })
       .catch(() => {});

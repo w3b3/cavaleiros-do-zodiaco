@@ -11,13 +11,17 @@ export const ANTI_SPOILER_KEY = 'ss_anti_spoiler_v1';
  * Normalizes any supported JSON input into { schemaVersion, etapas }.
  * Accepts:
  *   - { etapas: [...] }
- *   - [...] (array of etapas)
+ *   - [...] (array of etapas or multiple fetched JSON docs)
  *   - { etapaId, titulo, subArcos, ... } (single etapa object)
  */
 export function normalizeCatalog(raw) {
   let list = [];
   if (Array.isArray(raw)) {
-    list = raw;
+    for (const item of raw) {
+      if (!item) continue;
+      if (Array.isArray(item.etapas)) list.push(...item.etapas);
+      else if (item.etapaId || item.titulo) list.push(item);
+    }
   } else if (raw && Array.isArray(raw.etapas)) {
     list = raw.etapas;
   } else if (raw && typeof raw === 'object' && raw.etapaId) {
@@ -60,25 +64,87 @@ export function normalizeCatalog(raw) {
   };
 }
 
+function normalizeText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 /**
- * Merges episode catalog data with the canonical ROTEIRO_STAGES metadata so
- * pure episode JSON files (with just etapaId, titulo, heroImage, subArcos)
- * automatically receive stage pills, synopsis, and marathon placement.
+ * Merges one or more episode catalog docs with the canonical ROTEIRO_STAGES metadata.
+ * Matches by exact slug/title first (so standalone files like episodes-asgard.json with
+ * etapaId="etapa-02" still bind to Etapa 04 "Saga de Asgard"), splits combined sagas like
+ * "Saga de Hades" across Santuário (etapa-08) and Inferno/Elíseos (etapa-09), and falls
+ * back to etapaId when no title/sub-arc conflict exists.
  */
 export function mergeCatalogWithStages(rawCatalog, stages) {
   const normalized = normalizeCatalog(rawCatalog);
-  const byKey = new Map();
+  const byTitle = new Map();
+  const bySubArcId = new Map();
+  const byEtapaId = new Map();
 
   for (const etapa of normalized.etapas) {
-    byKey.set(etapa.etapaId.toLowerCase(), etapa);
-    byKey.set(etapa.slug.toLowerCase(), etapa);
+    byTitle.set(normalizeText(etapa.titulo), etapa);
+    byEtapaId.set(normalizeText(etapa.etapaId), etapa);
+    byEtapaId.set(normalizeText(etapa.slug), etapa);
+    for (const arc of etapa.subArcos) {
+      bySubArcId.set(normalizeText(arc.id), { arc, parent: etapa });
+    }
   }
 
+  const matchedSources = new Set();
+
   const merged = stages.map((stage) => {
-    const epData =
-      byKey.get(stage.etapaId.toLowerCase()) ||
-      byKey.get(stage.slug.toLowerCase()) ||
-      null;
+    const stageTitle = normalizeText(stage.titulo);
+    const stageSlug = normalizeText(stage.slug);
+    const stageId = normalizeText(stage.etapaId);
+
+    // 1. Direct sub-arc split for Hades Santuário & Inferno/Elíseos
+    if (stageSlug === 'hades-santuario' && bySubArcId.has('hades-santuario')) {
+      const { arc, parent } = bySubArcId.get('hades-santuario');
+      matchedSources.add(parent);
+      return {
+        ...stage,
+        totalEtapas: stage.totalEtapas || stages.length,
+        heroImage: parent.heroImage || stage.heroImage,
+        subArcos: [arc],
+      };
+    }
+
+    if (
+      stageSlug === 'hades-inferno-eliseos' &&
+      (bySubArcId.has('hades-inferno') || bySubArcId.has('hades-eliseos'))
+    ) {
+      const arcs = ['hades-inferno', 'hades-eliseos']
+        .filter((id) => bySubArcId.has(id))
+        .map((id) => {
+          const entry = bySubArcId.get(id);
+          matchedSources.add(entry.parent);
+          return entry.arc;
+        });
+      const parentHero = bySubArcId.get('hades-inferno')?.parent.heroImage || stage.heroImage;
+      return {
+        ...stage,
+        totalEtapas: stage.totalEtapas || stages.length,
+        heroImage: parentHero,
+        subArcos: arcs,
+      };
+    }
+
+    // 2. Match by title or slug, or etapaId only when the source title doesn't belong to another stage
+    const titleMatch = byTitle.get(stageTitle) || byTitle.get(stageSlug);
+    const idCandidate = byEtapaId.get(stageSlug) || byEtapaId.get(stageId);
+    const idMatch =
+      idCandidate &&
+      (normalizeText(idCandidate.titulo) === stageTitle ||
+        !stages.some((other) => normalizeText(other.titulo) === normalizeText(idCandidate.titulo)))
+        ? idCandidate
+        : null;
+
+    const epData = titleMatch || idMatch || null;
+    if (epData) matchedSources.add(epData);
 
     return {
       etapaId: stage.etapaId,
@@ -96,11 +162,12 @@ export function mergeCatalogWithStages(rawCatalog, stages) {
     };
   });
 
-  // Preserve any custom stages present in rawCatalog that aren't in stages
-  const seenIds = new Set(merged.map((m) => m.etapaId.toLowerCase()));
   for (const extra of normalized.etapas) {
-    if (!seenIds.has(extra.etapaId.toLowerCase())) {
-      merged.push(extra);
+    if (!matchedSources.has(extra)) {
+      const alreadyExists = merged.some(
+        (m) => normalizeText(m.etapaId) === normalizeText(extra.etapaId)
+      );
+      if (!alreadyExists) merged.push(extra);
     }
   }
 

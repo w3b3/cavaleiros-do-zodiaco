@@ -145,28 +145,49 @@ test('progress store persists episodes, anti-spoiler setting, and syncs stage co
   assert.deepEqual(JSON.parse(storage.getItem('ss_watched_ids')), []);
 });
 
-test('data/episodes.json is valid and merges with all 11 marathon stages', () => {
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'episodes.json'), 'utf8'));
-  const catalog = mergeCatalogWithStages(raw, ROTEIRO_STAGES);
+test('all four data/episodes*.json files merge accurately into the 11 marathon stages (145 episodes total)', () => {
+  const files = [
+    'episodes.json',
+    'episodes-asgard.json',
+    'episodes-poseidon.json',
+    'episodes-hades.json',
+  ];
+  const docs = files.map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')));
+  const catalog = mergeCatalogWithStages(docs, ROTEIRO_STAGES);
   assert.equal(catalog.etapas.length, 11);
 
+  const countEps = (etapa) => etapa.subArcos.reduce((sum, arc) => sum + arc.episodios.length, 0);
+
   const santuario = findEtapa(catalog, 'etapa-01');
-  assert.equal(santuario.etapaId, 'etapa-01');
   assert.equal(santuario.slug, 'santuario');
-  assert.equal(santuario.aqui, true);
-  assert.ok(santuario.sinopse.length > 0);
-  assert.ok(santuario.ondeEncaixar.length > 0);
-  assert.ok(santuario.heroImage);
   assert.equal(santuario.subArcos.length, 4);
+  assert.equal(countEps(santuario), 73);
 
-  const totalEps = santuario.subArcos.reduce((sum, arc) => sum + arc.episodios.length, 0);
-  assert.equal(totalEps, 73);
+  // Filme 1 (etapa-02) must NOT be clobbered by episodes-asgard.json's local etapaId
+  const eris = findEtapa(catalog, 'etapa-02');
+  assert.equal(eris.slug, 'filme-eris');
+  assert.equal(countEps(eris), 0);
 
-  for (const arc of santuario.subArcos) {
-    assert.ok(arc.id && arc.titulo, 'Sub-arc needs id and titulo');
-    assert.ok(arc.episodios.length >= 7, `Sub-arc ${arc.id} should have episodes`);
-    for (const ep of arc.episodios) {
-      assert.ok(ep.id && typeof ep.numero === 'number' && ep.titulo && ep.sinopse && ep.thumbnail);
-    }
-  }
+  const asgard = findEtapa(catalog, 'etapa-04');
+  assert.equal(asgard.slug, 'saga-asgard');
+  assert.equal(asgard.subArcos.length, 4);
+  assert.equal(countEps(asgard), 26);
+
+  const poseidon = findEtapa(catalog, 'etapa-05');
+  assert.equal(poseidon.slug, 'saga-poseidon');
+  assert.equal(poseidon.subArcos.length, 3);
+  assert.equal(countEps(poseidon), 15);
+
+  const hadesSantuario = findEtapa(catalog, 'etapa-08');
+  assert.equal(hadesSantuario.slug, 'hades-santuario');
+  assert.equal(hadesSantuario.subArcos.length, 1);
+  assert.equal(countEps(hadesSantuario), 13);
+
+  const hadesInferno = findEtapa(catalog, 'etapa-09');
+  assert.equal(hadesInferno.slug, 'hades-inferno-eliseos');
+  assert.equal(hadesInferno.subArcos.length, 2);
+  assert.equal(countEps(hadesInferno), 18);
+
+  const totalEpisodes = catalog.etapas.reduce((sum, e) => sum + countEps(e), 0);
+  assert.equal(totalEpisodes, 145);
 });

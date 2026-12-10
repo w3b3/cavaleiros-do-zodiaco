@@ -1,4 +1,4 @@
-import { ROTEIRO_STAGES, STAGE_LABELS } from './stages-catalog.js';
+import { ROTEIRO_STAGES, STAGE_LABELS, fetchAllEpisodeDocs } from './stages-catalog.js';
 import {
   mergeCatalogWithStages,
   findEtapa,
@@ -654,17 +654,8 @@ async function init() {
   initStarfield();
   wireStaticListeners();
 
-  let rawData = null;
-  try {
-    const res = await fetch('./data/episodes.json', { cache: 'no-cache' });
-    if (res.ok) {
-      rawData = await res.json();
-    }
-  } catch {
-    // Graceful fallback to stage metadata if offline / file://
-  }
-
-  state.catalog = mergeCatalogWithStages(rawData, ROTEIRO_STAGES);
+  const rawDocs = await fetchAllEpisodeDocs();
+  state.catalog = mergeCatalogWithStages(rawDocs, ROTEIRO_STAGES);
   selectEtapa(getStageQueryParam());
 }
 
