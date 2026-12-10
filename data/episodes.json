@@ -1,0 +1,542 @@
+{
+  "etapaId": "etapa-01",
+  "titulo": "Saga do Santuário",
+  "heroImage": "/assets/heroes/santuario.jpg",
+  "subArcos": [
+    {
+      "id": "torneio-galactico",
+      "titulo": "Torneio Galáctico",
+      "episodios": [
+        {
+          "id": "ep-001",
+          "numero": 1,
+          "titulo": "As Lendas de uma Nova Era",
+          "sinopse": "Na Grécia, Seiya enfrenta Cassios pela Armadura de Bronze de Pégaso. Após vencer o desafio e escapar da fúria de Shaina, ele parte rumo ao Japão.",
+          "thumbnail": "/assets/thumbs/santuario/ep-001.jpg"
+        },
+        {
+          "id": "ep-002",
+          "numero": 2,
+          "titulo": "Quando Seiya Veste a Armadura de Pégaso",
+          "sinopse": "Para reencontrar sua irmã desaparecida, Seiya aceita o acordo de Saori Kido e entra na Guerra Galáctica, estreando no ringue contra Geki de Urso.",
+          "thumbnail": "/assets/thumbs/santuario/ep-002.jpg"
+        },
+        {
+          "id": "ep-003",
+          "numero": 3,
+          "titulo": "Cisne, o Guerreiro do Gelo",
+          "sinopse": "Diretamente da Sibéria, Hyoga resgata a Armadura de Cisne nas geleiras eternas e chega ao torneio para enfrentar Ichi de Hidra com seu Pó de Diamante.",
+          "thumbnail": "/assets/thumbs/santuario/ep-003.jpg"
+        },
+        {
+          "id": "ep-004",
+          "numero": 4,
+          "titulo": "O Invencível Golpe do Dragão",
+          "sinopse": "Seiya encara Shiryu de Dragão, dono do punho e do escudo mais resistentes entre os Cavaleiros de Bronze, em uma batalha levada ao limite físico.",
+          "thumbnail": "/assets/thumbs/santuario/ep-004.jpg"
+        },
+        {
+          "id": "ep-005",
+          "numero": 5,
+          "titulo": "A Ressurreição do Dragão",
+          "sinopse": "Sem suas armaduras, Seiya e Shiryu trocam golpes decisivos. Quando o coração de Shiryu para após o combate, Seiya arrisca tudo para salvá-lo.",
+          "thumbnail": "/assets/thumbs/santuario/ep-005.jpg"
+        },
+        {
+          "id": "ep-006",
+          "numero": 6,
+          "titulo": "Fênix, o Guerreiro que Voltou do Inferno",
+          "sinopse": "Shun de Andrômeda demonstra o poder de suas correntes contra Jabu de Unicórnio, mas a arena mergulha no caos com o retorno sombrio de seu irmão Ikki.",
+          "thumbnail": "/assets/thumbs/santuario/ep-006.jpg"
+        },
+        {
+          "id": "ep-007",
+          "numero": 7,
+          "titulo": "A Vingança do Cavaleiro Fênix",
+          "sinopse": "Movido pelo ódio à Fundação Graad, Ikki derrota Nachi de Lobo sem esforço e lidera os Cavaleiros Negros no roubo da Armadura de Ouro de Sagitário.",
+          "thumbnail": "/assets/thumbs/santuario/ep-007.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiros-negros",
+      "titulo": "Cavaleiros Negros",
+      "episodios": [
+        {
+          "id": "ep-008",
+          "numero": 8,
+          "titulo": "À Procura da Armadura de Ouro",
+          "sinopse": "Seiya, Hyoga, Shun e Shiryu perseguem os Fênix Negros pelas ruas da cidade para recuperar as partes espalhadas da Armadura de Sagitário.",
+          "thumbnail": "/assets/thumbs/santuario/ep-008.jpg"
+        },
+        {
+          "id": "ep-009",
+          "numero": 9,
+          "titulo": "Os Cavaleiros do Apocalipse",
+          "sinopse": "Ikki entrega as partes restantes da Armadura de Ouro aos quatro Cavaleiros Negros principais e desafia os heróis no Vale da Morte.",
+          "thumbnail": "/assets/thumbs/santuario/ep-009.jpg"
+        },
+        {
+          "id": "ep-010",
+          "numero": 10,
+          "titulo": "O Túmulo das Armaduras Sagradas",
+          "sinopse": "Shiryu viaja até Jamiel em busca de Mu, o único capaz de consertar as armaduras destruídas de Pégaso e Dragão, mas o preço para revivê-las é o próprio sangue.",
+          "thumbnail": "/assets/thumbs/santuario/ep-010.jpg"
+        },
+        {
+          "id": "ep-011",
+          "numero": 11,
+          "titulo": "Seiya Enfrenta o Pégaso Negro",
+          "sinopse": "Com a armadura recém-restaurada entregue por Kiki, Seiya encara o Pégaso Negro, cujo golpe envenenado ameaça consumir seu corpo.",
+          "thumbnail": "/assets/thumbs/santuario/ep-011.jpg"
+        },
+        {
+          "id": "ep-012",
+          "numero": 12,
+          "titulo": "As Correntes da Amizade",
+          "sinopse": "Hyoga vence o Cisne Negro, mas é surpreendido pelo Golpe Fantasma de Ikki. Enquanto isso, Shun tenta resgatar Seiya de um abismo sob o ataque do Andrômeda Negro.",
+          "thumbnail": "/assets/thumbs/santuario/ep-012.jpg"
+        },
+        {
+          "id": "ep-013",
+          "numero": 13,
+          "titulo": "As Façanhas Explosivas",
+          "sinopse": "Mesmo enfraquecido após doar seu sangue em Jamiel, Shiryu chega ao campo de batalha para salvar os amigos e enfrentar o Dragão Negro.",
+          "thumbnail": "/assets/thumbs/santuario/ep-013.jpg"
+        },
+        {
+          "id": "ep-014",
+          "numero": 14,
+          "titulo": "A Derrota do Espírito Diabólico",
+          "sinopse": "A Armadura de Sagitário protege Seiya contra Ikki. Unindo seu cosmo ao escudo de Shiryu, às correntes de Shun e ao gelo de Hyoga, Seiya vence Fênix.",
+          "thumbnail": "/assets/thumbs/santuario/ep-014.jpg"
+        },
+        {
+          "id": "ep-015",
+          "numero": 15,
+          "titulo": "O Segredo de Fênix",
+          "sinopse": "Derrotado, Ikki revela o inferno que viveu na Ilha da Rainha da Morte e a morte de Esmeralda, antes de um ataque surpresa do Santuário soterrar a montanha.",
+          "thumbnail": "/assets/thumbs/santuario/ep-015.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cavaleiros-de-prata",
+      "titulo": "Cavaleiros de Prata",
+      "episodios": [
+        {
+          "id": "ep-016",
+          "numero": 16,
+          "titulo": "O Ataque à Fundação",
+          "sinopse": "O gigante Dócrates, irmão de Cassios, invade a mansão Kido a mando do Santuário para tomar o elmo da Armadura de Ouro e vingar sua família.",
+          "thumbnail": "/assets/thumbs/santuario/ep-016.jpg"
+        },
+        {
+          "id": "ep-017",
+          "numero": 17,
+          "titulo": "Temos que Salvar Saori",
+          "sinopse": "Dócrates sequestra Saori para forçar a entrega do elmo no Coliseu. Os Cavaleiros de Bronze precisam combinar suas técnicas para deter a força bruta do inimigo.",
+          "thumbnail": "/assets/thumbs/santuario/ep-017.jpg"
+        },
+        {
+          "id": "ep-018",
+          "numero": 18,
+          "titulo": "Os Cavaleiros Fantasmas",
+          "sinopse": "Geist e seus Cavaleiros Fantasmas sequestram um navio petroleiro da Fundação Graad e exigem o elmo de ouro como resgate.",
+          "thumbnail": "/assets/thumbs/santuario/ep-018.jpg"
+        },
+        {
+          "id": "ep-019",
+          "numero": 19,
+          "titulo": "A Ilha do Espectro",
+          "sinopse": "Seiya e seus amigos viajam até a Ilha do Espectro para resgatar o elmo, enfrentando as ilusões e armadilhas mortais preparadas por Geist.",
+          "thumbnail": "/assets/thumbs/santuario/ep-019.jpg"
+        },
+        {
+          "id": "ep-020",
+          "numero": 20,
+          "titulo": "A Traição do Mestre Cristal",
+          "sinopse": "Shaina ataca Seiya, enquanto Hyoga retorna à Sibéria e descobre que seu querido Mestre Cristal foi dominado pelo poder maligno do Grande Mestre.",
+          "thumbnail": "/assets/thumbs/santuario/ep-020.jpg"
+        },
+        {
+          "id": "ep-021",
+          "numero": 21,
+          "titulo": "A Pirâmide de Gelo",
+          "sinopse": "Para libertar os aldeões da Sibéria e a alma de seu mestre, Hyoga é forçado a travar um duelo doloroso contra o próprio Mestre Cristal.",
+          "thumbnail": "/assets/thumbs/santuario/ep-021.jpg"
+        },
+        {
+          "id": "ep-022",
+          "numero": 22,
+          "titulo": "O Cavaleiro das Chamas",
+          "sinopse": "O Cavaleiro do Fogo incendeia a mansão Kido em busca do elmo. Quando Shun parece sem saída, Ikki renasce das cinzas para lutar ao lado dos heróis.",
+          "thumbnail": "/assets/thumbs/santuario/ep-022.jpg"
+        },
+        {
+          "id": "ep-023",
+          "numero": 23,
+          "titulo": "O Anjo da Morte",
+          "sinopse": "O Santuário envia os primeiros Cavaleiros de Prata ao Japão. Misty de Lagarto intercepta Seiya na praia e mostra a enorme diferença de poder entre as patentes.",
+          "thumbnail": "/assets/thumbs/santuario/ep-023.jpg"
+        },
+        {
+          "id": "ep-024",
+          "numero": 24,
+          "titulo": "O Voo de Pégaso",
+          "sinopse": "Pressionado pela barreira invisível de Misty, Seiya supera seus limites com um novo golpe. Enquanto isso, Marin enfrenta a fúria de Moses de Baleia.",
+          "thumbnail": "/assets/thumbs/santuario/ep-024.jpg"
+        },
+        {
+          "id": "ep-025",
+          "numero": 25,
+          "titulo": "A Revelação",
+          "sinopse": "Seiya derrota Moses e Asterion com a ajuda de Marin. De volta ao Japão, Saori revela aos Cavaleiros de Bronze sua verdadeira identidade: ela é a reencarnação de Atena.",
+          "thumbnail": "/assets/thumbs/santuario/ep-025.jpg"
+        },
+        {
+          "id": "ep-026",
+          "numero": 26,
+          "titulo": "Os Cavaleiros de Aço",
+          "sinopse": "Em plena batalha contra o poderoso Babel de Centauro, três misteriosos guerreiros equipados com armaduras tecnológicas surgem para ajudar os Cavaleiros de Bronze.",
+          "thumbnail": "/assets/thumbs/santuario/ep-026.jpg"
+        },
+        {
+          "id": "ep-027",
+          "numero": 27,
+          "titulo": "O Escudo da Medusa",
+          "sinopse": "Algol de Perseu transforma Seiya e Shun em pedra com seu escudo maldito. Sem poder olhar para o inimigo, Shiryu enfrenta seu maior dilema.",
+          "thumbnail": "/assets/thumbs/santuario/ep-027.jpg"
+        },
+        {
+          "id": "ep-028",
+          "numero": 28,
+          "titulo": "O Golpe de Misericórdia do Dragão",
+          "sinopse": "Em um ato extremo de sacrifício, Shiryu cega os próprios olhos para anular o Escudo da Medusa, derrotando Algol e salvando seus amigos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-028.jpg"
+        },
+        {
+          "id": "ep-029",
+          "numero": 29,
+          "titulo": "O Sequestro de Saori",
+          "sinopse": "Jamian de Corvo usa seu bando de aves para sequestrar Saori. Seiya parte em perseguição pelo penhasco, mesmo sob o ataque impiedoso de Shaina.",
+          "thumbnail": "/assets/thumbs/santuario/ep-029.jpg"
+        },
+        {
+          "id": "ep-030",
+          "numero": 30,
+          "titulo": "O Cosmo Flamejante do Amor",
+          "sinopse": "Encurralado à beira do abismo com Saori, Seiya salta para protegê-la. O cosmo divino de Atena desperta, fazendo os corvos recuarem antes da chegada de novos Cavaleiros de Prata.",
+          "thumbnail": "/assets/thumbs/santuario/ep-030.jpg"
+        },
+        {
+          "id": "ep-031",
+          "numero": 31,
+          "titulo": "A Fronteira Entre a Vida e a Morte",
+          "sinopse": "Ikki surge para proteger Saori e Seiya, enfrentando sozinho os Cavaleiros de Prata Capella de Auriga e Dante de Cérbero.",
+          "thumbnail": "/assets/thumbs/santuario/ep-031.jpg"
+        },
+        {
+          "id": "ep-032",
+          "numero": 32,
+          "titulo": "A Explosão da Ilha da Rainha da Morte",
+          "sinopse": "Ikki retorna à Ilha da Rainha da Morte para enfrentar Jango e os remanescentes dos Cavaleiros Negros, enquanto o vulcão da ilha entra em erupção.",
+          "thumbnail": "/assets/thumbs/santuario/ep-032.jpg"
+        },
+        {
+          "id": "ep-033",
+          "numero": 33,
+          "titulo": "As Lágrimas do Dragão Cego",
+          "sinopse": "Recuperando-se nos Cinco Picos Antigos, Shiryu sofre com a perda da visão e é provocado por Ohko, um antigo discípulo rebelde do Mestre Ancião.",
+          "thumbnail": "/assets/thumbs/santuario/ep-033.jpg"
+        },
+        {
+          "id": "ep-034",
+          "numero": 34,
+          "titulo": "Adeus Companheiro, Descanse em Paz",
+          "sinopse": "Shiryu e Ohko travam um combate de olhos vendados que restaura o espírito guerreiro do Dragão e o prepara para voltar à batalha.",
+          "thumbnail": "/assets/thumbs/santuario/ep-034.jpg"
+        },
+        {
+          "id": "ep-035",
+          "numero": 35,
+          "titulo": "A Esperança de Seiya",
+          "sinopse": "Seiya escala o Monte Fuji em busca da lendária Água da Vida para curar os olhos de Shiryu, mas encontra Aracne de Tarântula em seu caminho.",
+          "thumbnail": "/assets/thumbs/santuario/ep-035.jpg"
+        },
+        {
+          "id": "ep-036",
+          "numero": 36,
+          "titulo": "Doze Armaduras de Ouro",
+          "sinopse": "O Grande Mestre decide enviar os lendários Cavaleiros de Ouro ao Japão. Aiolia de Leão é o escolhido para eliminar Seiya e recuperar a Armadura de Sagitário.",
+          "thumbnail": "/assets/thumbs/santuario/ep-036.jpg"
+        },
+        {
+          "id": "ep-037",
+          "numero": 37,
+          "titulo": "A Decisão da Máscara",
+          "sinopse": "Shaina se coloca na frente do golpe mortal de Aiolia para salvar Seiya, revelando os verdadeiros sentimentos escondidos sob sua máscara.",
+          "thumbnail": "/assets/thumbs/santuario/ep-037.jpg"
+        },
+        {
+          "id": "ep-038",
+          "numero": 38,
+          "titulo": "Ataquem, Cavaleiros de Ouro!",
+          "sinopse": "A Armadura de Sagitário envolve o corpo de Seiya para deter Aiolia. Diante da presença de Saori, o Cavaleiro de Leão reconhece a verdadeira Atena.",
+          "thumbnail": "/assets/thumbs/santuario/ep-038.jpg"
+        },
+        {
+          "id": "ep-039",
+          "numero": 39,
+          "titulo": "Shiryu Contra o Máscara da Morte",
+          "sinopse": "Nos Cinco Picos Antigos, Máscara da Morte de Câncer tenta assassinar o Mestre Ancião. Shiryu tenta impedi-lo até a intervenção decisiva de Mu de Áries.",
+          "thumbnail": "/assets/thumbs/santuario/ep-039.jpg"
+        }
+      ]
+    },
+    {
+      "id": "doze-casas",
+      "titulo": "As 12 Casas do Zodíaco",
+      "episodios": [
+        {
+          "id": "ep-040",
+          "numero": 40,
+          "titulo": "A Partida",
+          "sinopse": "Decididos a pôr fim à tirania do Grande Mestre, Saori e os Cavaleiros de Bronze partem rumo à Grécia para invadir o Santuário.",
+          "thumbnail": "/assets/thumbs/santuario/ep-040.jpg"
+        },
+        {
+          "id": "ep-041",
+          "numero": 41,
+          "titulo": "A Grande Batalha do Santuário",
+          "sinopse": "Ao chegarem ao Santuário, Atena é atingida no peito por uma flecha dourada. Os Cavaleiros têm exatamente 12 horas para cruzar as 12 Casas e salvar sua vida.",
+          "thumbnail": "/assets/thumbs/santuario/ep-041.jpg"
+        },
+        {
+          "id": "ep-042",
+          "numero": 42,
+          "titulo": "O Sétimo Sentido",
+          "sinopse": "Após Mu consertar suas armaduras na Casa de Áries, os heróis entram na Casa de Touro e descobrem o segredo do Sétimo Sentido diante do poder de Aldebaran.",
+          "thumbnail": "/assets/thumbs/santuario/ep-042.jpg"
+        },
+        {
+          "id": "ep-043",
+          "numero": 43,
+          "titulo": "Batalha na Casa de Touro",
+          "sinopse": "Seiya desperta momentaneamente o Sétimo Sentido, corta o chifre dourado da armadura de Aldebaran e conquista o respeito do guardião de Touro.",
+          "thumbnail": "/assets/thumbs/santuario/ep-043.jpg"
+        },
+        {
+          "id": "ep-044",
+          "numero": 44,
+          "titulo": "Gêmeos, o Labirinto de Luz e Sombra",
+          "sinopse": "A Casa de Gêmeos se divide em duas entradas idênticas. O grupo se separa e cai em uma ilusão perturbadora controlada à distância pelo Cavaleiro de Gêmeos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-044.jpg"
+        },
+        {
+          "id": "ep-045",
+          "numero": 45,
+          "titulo": "Enviados para Outra Dimensão",
+          "sinopse": "Enquanto Shiryu guia Seiya pela ilusão graças à sua cegueira, Hyoga é tragado pela Outra Dimensão e Shun fica sozinho diante do espectro de Gêmeos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-045.jpg"
+        },
+        {
+          "id": "ep-046",
+          "numero": 46,
+          "titulo": "A Corrente Nebulosa de Andrômeda Ataca Outra Vez",
+          "sinopse": "Com a corrente de Andrômeda atravessando dimensões, Shun atinge o verdadeiro controlador da ilusão na Sala do Mestre e consegue escapar da Casa de Gêmeos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-046.jpg"
+        },
+        {
+          "id": "ep-047",
+          "numero": 47,
+          "titulo": "O Corajoso Hyoga Agora Descansa em Paz",
+          "sinopse": "Transportado até a Casa de Libra, Hyoga reencontra Camus de Aquário, o mestre de seu mestre, que o sela em um esquife de gelo indestrutível.",
+          "thumbnail": "/assets/thumbs/santuario/ep-047.jpg"
+        },
+        {
+          "id": "ep-048",
+          "numero": 48,
+          "titulo": "O Dragão Volta do Mundo dos Mortos",
+          "sinopse": "Na macabra Casa de Câncer, Máscara da Morte envia a alma de Shiryu para o Yomotsu, a colina dos mortos, mas o Dragão se recusa a desistir.",
+          "thumbnail": "/assets/thumbs/santuario/ep-048.jpg"
+        },
+        {
+          "id": "ep-049",
+          "numero": 49,
+          "titulo": "Shunrei Reza por Shiryu",
+          "sinopse": "Furioso com as preces de Shunrei, Máscara da Morte tenta matá-la à distância. A Armadura de Câncer abandona seu dono indigno diante da fúria de Shiryu.",
+          "thumbnail": "/assets/thumbs/santuario/ep-049.jpg"
+        },
+        {
+          "id": "ep-050",
+          "numero": 50,
+          "titulo": "Levante-se, Dragão",
+          "sinopse": "Despertando o Sétimo Sentido, Shiryu lança Máscara da Morte no poço do Yomotsu e, como milagre final da batalha, recupera sua visão.",
+          "thumbnail": "/assets/thumbs/santuario/ep-050.jpg"
+        },
+        {
+          "id": "ep-051",
+          "numero": 51,
+          "titulo": "Por que Leão Tenta Matar Seiya?",
+          "sinopse": "Ao entrar na Casa de Leão, Seiya espera encontrar um aliado, mas Aiolia o ataca sem piedade com a velocidade da luz sob o efeito de um golpe mental.",
+          "thumbnail": "/assets/thumbs/santuario/ep-051.jpg"
+        },
+        {
+          "id": "ep-052",
+          "numero": 52,
+          "titulo": "O Golpe Satânico de Ares",
+          "sinopse": "Dominado pelo Satã Imperial do Grande Mestre, Aiolia só voltará ao normal após ver alguém morrer diante de seus olhos. Seiya luta desesperadamente para sobreviver.",
+          "thumbnail": "/assets/thumbs/santuario/ep-052.jpg"
+        },
+        {
+          "id": "ep-053",
+          "numero": 53,
+          "titulo": "Cássios Morre por Amor",
+          "sinopse": "Para proteger Shaina da dor de perder Seiya, Cassios invade a Casa de Leão e se sacrifica diante do Relâmpago de Plasma, libertando a mente de Aiolia.",
+          "thumbnail": "/assets/thumbs/santuario/ep-053.jpg"
+        },
+        {
+          "id": "ep-054",
+          "numero": 54,
+          "titulo": "Ikki, a Ave Fênix Sem Asas",
+          "sinopse": "Recuperando-se na Ilha Canon, Ikki é atacado por Shiva de Pavão e Ágora de Lótus, discípulos de Shaka de Virgem, que tentam impedi-lo de ir ao Santuário.",
+          "thumbnail": "/assets/thumbs/santuario/ep-054.jpg"
+        },
+        {
+          "id": "ep-055",
+          "numero": 55,
+          "titulo": "A Súplica de Atena",
+          "sinopse": "Paralisado pelo poder cósmico de Shaka à distância, Ikki ouve o chamado de Atena, supera os discípulos de Virgem e parte em direção às 12 Casas.",
+          "thumbnail": "/assets/thumbs/santuario/ep-055.jpg"
+        },
+        {
+          "id": "ep-056",
+          "numero": 56,
+          "titulo": "Shaka, o Cavaleiro Mais Próximo de Deus",
+          "sinopse": "Na Casa de Virgem, Seiya, Shiryu e Shun caem diante do poder esmagador de Shaka. Quando Shun está prestes a ser eliminado, Ikki de Fênix surge.",
+          "thumbnail": "/assets/thumbs/santuario/ep-056.jpg"
+        },
+        {
+          "id": "ep-057",
+          "numero": 57,
+          "titulo": "Shaka Abre os Olhos",
+          "sinopse": "Após escapar dos Seis Mundos de Shaka, Ikki força o Cavaleiro de Virgem a abrir os olhos e liberar o Tesouro do Céu, privando Fênix de todos os sentidos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-057.jpg"
+        },
+        {
+          "id": "ep-058",
+          "numero": 58,
+          "titulo": "Ikki Morre Corajosamente por Amizade",
+          "sinopse": "Sem os cinco sentidos, Ikki eleva seu cosmo ao infinito, agarra Shaka e se explode junto com o adversário para abrir o caminho para seu irmão e amigos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-058.jpg"
+        },
+        {
+          "id": "ep-059",
+          "numero": 59,
+          "titulo": "Hyoga Volta à Vida",
+          "sinopse": "Na Casa de Libra, Shiryu usa a espada da Armadura de Ouro de Libra para quebrar o esquife de gelo de Hyoga, e Shun arrisca a própria vida para aquecê-lo.",
+          "thumbnail": "/assets/thumbs/santuario/ep-059.jpg"
+        },
+        {
+          "id": "ep-060",
+          "numero": 60,
+          "titulo": "O Renascer de Hyoga",
+          "sinopse": "Enquanto Seiya e Shiryu enfrentam Milo na Casa de Escorpião, Hyoga desperta totalmente recuperado e carrega Shun em direção à próxima batalha.",
+          "thumbnail": "/assets/thumbs/santuario/ep-060.jpg"
+        },
+        {
+          "id": "ep-061",
+          "numero": 61,
+          "titulo": "Renda-se ou Morra",
+          "sinopse": "Hyoga assume a luta contra Milo de Escorpião para que Seiya e Shiryu avancem, suportando uma a uma as dolorosas picadas da Agulha Escarlate.",
+          "thumbnail": "/assets/thumbs/santuario/ep-061.jpg"
+        },
+        {
+          "id": "ep-062",
+          "numero": 62,
+          "titulo": "Hyoga, o Guerreiro Corajoso",
+          "sinopse": "Mesmo atingido por Antares, a décima quinta agulha mortal, Hyoga congela os pontos vitais da armadura de Milo. Comovido pela determinação do Cisne, Milo salva sua vida.",
+          "thumbnail": "/assets/thumbs/santuario/ep-062.jpg"
+        },
+        {
+          "id": "ep-063",
+          "numero": 63,
+          "titulo": "Todas as Armaduras de Ouro Reuniram-se no Santuário",
+          "sinopse": "Na Casa de Sagitário, todas as Armaduras de Ouro ressoam em harmonia e a flecha dourada aponta para a parede, revelando um enigma oculto.",
+          "thumbnail": "/assets/thumbs/santuario/ep-063.jpg"
+        },
+        {
+          "id": "ep-064",
+          "numero": 64,
+          "titulo": "Juramos Proteger Atena",
+          "sinopse": "Após sobreviverem às provações subterrâneas de Sagitário, os Cavaleiros leem o emocionante testamento deixado por Aiolos na parede da casa.",
+          "thumbnail": "/assets/thumbs/santuario/ep-064.jpg"
+        },
+        {
+          "id": "ep-065",
+          "numero": 65,
+          "titulo": "A Espada Sagrada Ruge",
+          "sinopse": "Na Casa de Capricórnio, Shura demonstra o poder cortante da Excalibur em seus braços. Shiryu decide ficar para trás e encarar o assassino de Aiolos.",
+          "thumbnail": "/assets/thumbs/santuario/ep-065.jpg"
+        },
+        {
+          "id": "ep-066",
+          "numero": 66,
+          "titulo": "Shiryu se Transforma numa Estrela Cadente",
+          "sinopse": "Para derrotar Shura, Shiryu recorre à técnica proibida Último Dragão, levando ambos ao espaço. No último instante, Shura se redime e salva o Dragão.",
+          "thumbnail": "/assets/thumbs/santuario/ep-066.jpg"
+        },
+        {
+          "id": "ep-067",
+          "numero": 67,
+          "titulo": "Adeus ao Meu Mestre e aos Meus Amigos",
+          "sinopse": "Na Casa de Aquário, Hyoga reencontra Camus para o duelo definitivo de gelo. Para superar o mestre, o Cisne precisa alcançar o Zero Absoluto.",
+          "thumbnail": "/assets/thumbs/santuario/ep-067.jpg"
+        },
+        {
+          "id": "ep-068",
+          "numero": 68,
+          "titulo": "Um Guerreiro da Beleza",
+          "sinopse": "Restando pouco tempo no Relógio de Fogo, Seiya e Shun chegam à Casa de Peixes. Shun assume o combate contra Afrodite, o assassino de seu mestre Albion.",
+          "thumbnail": "/assets/thumbs/santuario/ep-068.jpg"
+        },
+        {
+          "id": "ep-069",
+          "numero": 69,
+          "titulo": "Rosas Diabólicas",
+          "sinopse": "Enquanto Seiya cai no tapete venenoso de rosas rumo à Sala do Mestre, Shun enfrenta as Rosas Piranhas de Afrodite e revela a força oculta de sua Tempestade Nebulosa.",
+          "thumbnail": "/assets/thumbs/santuario/ep-069.jpg"
+        },
+        {
+          "id": "ep-070",
+          "numero": 70,
+          "titulo": "Durma em Paz, Shun",
+          "sinopse": "Shun derrota Afrodite com a Tempestade Nebulosa, mas é atingido no peito pela mortal Rosa Sangrenta. Enquanto isso, Marin salva Seiya do caminho envenenado.",
+          "thumbnail": "/assets/thumbs/santuario/ep-070.jpg"
+        },
+        {
+          "id": "ep-071",
+          "numero": 71,
+          "titulo": "O Relógio de Fogo se Extingue",
+          "sinopse": "Seiya finalmente chega à Sala do Mestre e descobre a verdade: o usurpador é Saga de Gêmeos, dividido entre o bem e o mal. No limite do tempo, ele corre pelo Escudo de Atena.",
+          "thumbnail": "/assets/thumbs/santuario/ep-071.jpg"
+        },
+        {
+          "id": "ep-072",
+          "numero": 72,
+          "titulo": "Não Perca Seus Amigos, Seiya",
+          "sinopse": "Sem nenhum sentido restante, Seiya resiste à fúria de Saga. Com a ajuda inesperada de Ikki, retornado de outra dimensão, Seiya ergue o Escudo de Atena e salva Saori.",
+          "thumbnail": "/assets/thumbs/santuario/ep-072.jpg"
+        },
+        {
+          "id": "ep-073",
+          "numero": 73,
+          "titulo": "Amigos, Reúnam-se com Atena!",
+          "sinopse": "Atena sobe as 12 Casas ao lado dos Cavaleiros de Ouro sobreviventes, salvando seus defensores pelo caminho. Diante do cosmo de todos reunidos, o lado maligno de Saga é enfim derrotado.",
+          "thumbnail": "/assets/thumbs/santuario/ep-073.jpg"
+        }
+      ]
+    }
+  ]
+}
